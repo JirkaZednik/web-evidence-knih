@@ -6,6 +6,7 @@
 @use "layout/container";
 @use "layout/site-header";
 @use "layout/site-footer";
+@use "layout/admin";
 
 @use "components/button";
 @use "components/cover";
@@ -14,7 +15,12 @@
 @use "components/toolbar";
 @use "components/table";
 @use "components/empty-state";
+@use "components/form";
+@use "components/alert";
 
 @use "pages/catalog";
 @use "pages/detail";
 @use "pages/error";
+@use "pages/auth";
+@use "pages/book-form";
+@use "pages/import";

@@ -1,0 +1,33 @@
+@use "../variables/global-variables" as *;
+
+.alert {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+
+  p,
+  ul {
+    margin: 0;
+  }
+
+  ul {
+    margin-top: 6px;
+    padding-left: 20px;
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  &--success {
+    background: $color-success-bg;
+    color: $color-success-text;
+  }
+
+  &--error {
+    background: $color-error-bg;
+    color: $color-error-text;
+  }
+}
