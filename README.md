@@ -20,6 +20,16 @@ Administrace je na <http://localhost:8080/admin>. Výchozí přihlášení:
 |---|---|
 | `admin` | `admin123` |
 
+Po prvním spuštění je katalog prázdný. Knihy nahrajete v administraci v sekci **Import books.json** tlačítkem *Importovat books.json* (připravený soubor `data/books.json`), nebo nahráním vlastního souboru ve stejném formátu:
+
+```json
+[
+    { "title": "Krakatit", "author": "Karel Čapek", "year": 1924, "annotation": "…", "rating": 4.4 }
+]
+```
+
+Povinné jsou `title`, `author` a `year`. Záznamy se kontrolují stejnými pravidly jako formulář, neplatné záznamy a knihy, které už v katalogu jsou, se přeskočí a vypíší.
+
 Port, přístupy k databázi i přihlašovací údaje lze změnit v souboru `.env` (vzor a návod na vygenerování hashe hesla je v `.env.example`).
 
 ## Vývoj
