@@ -87,7 +87,7 @@ src/
   View/            View (render šablon, escapování), Cover (barvy obálky z názvu)
   Database.php     připojení PDO
 templates/         layout, catalog, detail, admin/*, errors
-assets/scss/       abstracts (tokeny), base, components, layout, pages, print
+assets/scss/       variables (globální proměnné), base, components, layout, pages, print
 data/books.json    připravená data k importu
 database/schema.sql
 tests/             PHPUnit: BookValidator, BookImporter

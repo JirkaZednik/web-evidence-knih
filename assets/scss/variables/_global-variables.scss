@@ -1,0 +1,24 @@
+// Global design variables – single source of colors, fonts and sizes (from the UI design)
+
+// Colors
+$color-navy: #0F2257;
+$color-ink: #141A33;
+$color-muted: #4B5470;
+$color-cloud: #F3F6FF;
+$color-surface: #FFFFFF;
+$color-line: #DCE3F5;
+$color-line-strong: #C9D3EC;
+$color-accent: #C8412B;
+$color-accent-text: #B23A26;
+$color-star: #E0A325;
+
+// Typography
+$font-display: "Fraunces", Georgia, serif;
+$font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// Sizes
+$container-width: 1200px;
+$radius-sm: 10px;
+$radius-md: 14px;
+$radius-lg: 20px;
+$control-height: 44px;
