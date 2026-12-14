@@ -27,4 +27,16 @@ final class HelpersTest extends TestCase
         self::assertSame('4,4', format_rating(4.4));
         self::assertSame('5,0', format_rating(5.0));
     }
+
+    public function testPicksCzechPluralForm(): void
+    {
+        $forms = ['titul', 'tituly', 'titulů'];
+
+        self::assertSame('titulů', czech_plural(0, ...$forms));
+        self::assertSame('titul', czech_plural(1, ...$forms));
+        self::assertSame('tituly', czech_plural(2, ...$forms));
+        self::assertSame('tituly', czech_plural(4, ...$forms));
+        self::assertSame('titulů', czech_plural(5, ...$forms));
+        self::assertSame('titulů', czech_plural(22, ...$forms));
+    }
 }

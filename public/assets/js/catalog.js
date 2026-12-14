@@ -44,6 +44,7 @@ function initCatalog(catalog, toolbar) {
   const sortSelect = toolbar.querySelector('[data-catalog-sort]');
   const viewButtons = toolbar.querySelectorAll('[data-catalog-view]');
   const emptyMessage = catalog.querySelector('[data-catalog-empty]');
+  const printCount = catalog.querySelector('[data-print-count]');
 
   // The grid and the table body hold the same books and are filtered/sorted together
   const lists = [...catalog.querySelectorAll('.book-grid, .book-table tbody')];
@@ -62,6 +63,8 @@ function initCatalog(catalog, toolbar) {
     }
 
     emptyMessage.hidden = visibleCount > 0;
+    // The printout lists only the books matching the search
+    printCount.textContent = String(visibleCount);
   }
 
   function applySort() {

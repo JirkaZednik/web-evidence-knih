@@ -16,7 +16,7 @@ use App\View\Cover;
                 <h1 class="hero__title">Evidence knih</h1>
                 <p class="hero__lead">Prohlížejte knihy v katalogu. Kliknutím na titul zobrazíte anotaci a hodnocení.</p>
             </div>
-            <p class="hero__count"><strong><?= count($books) ?></strong> titulů v katalogu</p>
+            <p class="hero__count"><strong><?= count($books) ?></strong> <?= czech_plural(count($books), 'titul', 'tituly', 'titulů') ?> v katalogu</p>
         </div>
 
         <?php if ($books !== []): ?>
@@ -83,6 +83,15 @@ use App\View\Cover;
             <?php endforeach; ?>
         </ul>
 
+        <!-- Shown only when printing (see pages/_print.scss) -->
+        <header class="print-header">
+            <p class="print-header__brand">Knihovna · seznam knih</p>
+            <h2 class="print-header__title">Evidence knih</h2>
+            <p class="print-header__meta">
+                Vytištěno <?= date('j. n. Y') ?> · Počet titulů: <span data-print-count><?= count($books) ?></span>
+            </p>
+        </header>
+
         <div class="table-wrap">
             <table class="book-table">
                 <caption class="visually-hidden">Seznam knih</caption>
@@ -91,7 +100,7 @@ use App\View\Cover;
                         <th scope="col">Název</th>
                         <th scope="col">Autor</th>
                         <th scope="col" class="book-table__number">Rok vydání</th>
-                        <th scope="col" class="book-table__number">Hodnocení</th>
+                        <th scope="col" class="book-table__number book-table__rating">Hodnocení</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -100,7 +109,7 @@ use App\View\Cover;
                             <th scope="row"><a href="/kniha/<?= $book->id ?>"><?= e($book->title) ?></a></th>
                             <td><?= e($book->author) ?></td>
                             <td class="book-table__number"><?= $book->year ?></td>
-                            <td class="book-table__number"><?= $book->rating !== null ? format_rating($book->rating) : '–' ?></td>
+                            <td class="book-table__number book-table__rating"><?= $book->rating !== null ? format_rating($book->rating) : '–' ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
