@@ -1,0 +1,30 @@
+@use "../variables/global-variables" as *;
+
+// Five stars on the book detail
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  &__stars {
+    display: flex;
+    gap: 3px;
+  }
+
+  &__star {
+    fill: $color-line;
+
+    &--filled {
+      fill: $color-star;
+    }
+  }
+
+  &__value {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__scale {
+    color: $color-muted;
+  }
+}

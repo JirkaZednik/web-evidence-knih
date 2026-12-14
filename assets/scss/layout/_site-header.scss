@@ -1,0 +1,47 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+// Navy band at the top of public pages; on the catalog it continues into the hero
+.site-header {
+  background: $color-navy;
+  color: $color-on-navy;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 18px;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: $radius-sm;
+
+  &__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-sm;
+    background: $color-on-navy;
+    color: $color-navy;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-size: 22px;
+    font-weight: 600;
+  }
+}

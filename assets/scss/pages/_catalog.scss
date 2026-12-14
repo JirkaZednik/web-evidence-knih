@@ -1,5 +1,64 @@
-// Grid and table views of the catalog; the active one is set by data-view on the container
-.catalog[data-view="grid"] .table-wrap,
-.catalog[data-view="table"] .book-grid {
-  display: none;
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+// Continuation of the navy header band with the heading and the toolbar
+.hero {
+  background: $color-navy;
+  color: $color-on-navy;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-block: 24px 40px;
+
+    @include from($breakpoint-sm) {
+      padding-top: 40px;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+
+  .eyebrow {
+    color: $color-on-navy-accent;
+  }
+
+  &__title {
+    font-size: clamp(40px, 7vw, 60px);
+    line-height: 1.02;
+  }
+
+  &__lead {
+    max-width: 480px;
+    margin: 14px 0 0;
+    color: $color-on-navy-muted;
+    font-size: 17px;
+  }
+
+  &__count {
+    margin: 0;
+    color: $color-on-navy-muted;
+    font-size: 14px;
+
+    strong {
+      color: $color-on-navy;
+      font-weight: 600;
+    }
+  }
+}
+
+.catalog {
+  padding-block: 48px 96px;
+
+  // Grid and table views; the active one is set by data-view (catalog.js)
+  &[data-view="grid"] .table-wrap,
+  &[data-view="table"] .book-grid {
+    display: none;
+  }
 }

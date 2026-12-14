@@ -1,0 +1,68 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+// Typographic book cover; colors come from App\View\Cover via --cover-bg / --cover-text
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2 / 3;
+  padding: 16px 14px;
+  border-radius: 4px 12px 12px 4px;
+  background: var(--cover-bg);
+  color: var(--cover-text);
+  // Darker strip on the left imitates the book spine
+  box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  transition: transform $transition, box-shadow $transition;
+
+  &__author {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 19px;
+    line-height: 1.1;
+    // Breaks only words longer than the whole cover
+    overflow-wrap: break-word;
+
+    // Short line above the title
+    &::before {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 2px;
+      margin-bottom: 10px;
+      background: currentColor;
+      opacity: 0.6;
+    }
+  }
+
+  &--large {
+    padding: 24px 20px;
+    border-radius: 8px 20px 20px 8px;
+    box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.14), 0 40px 60px -36px rgba(15, 34, 87, 0.55);
+
+    .cover__author {
+      font-size: 12px;
+    }
+
+    .cover__title {
+      font-size: 32px;
+      line-height: 1.02;
+    }
+
+    @include from($breakpoint-md) {
+      padding: 34px 30px;
+
+      .cover__title {
+        font-size: 44px;
+      }
+    }
+  }
+}

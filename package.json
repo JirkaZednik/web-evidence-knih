@@ -2,9 +2,11 @@
   "name": "web-evidence-knih",
   "private": true,
   "description": "Frontend build – SCSS compilation",
+  "type": "module",
   "scripts": {
     "build": "sass assets/scss/main.scss public/assets/css/main.css --style=compressed --no-source-map",
-    "watch": "sass assets/scss/main.scss public/assets/css/main.css --watch"
+    "watch": "sass assets/scss/main.scss public/assets/css/main.css --watch",
+    "test": "node --test \"tests/js/**/*.test.js\""
   },
   "devDependencies": {
     "sass": "^1.83.0"
