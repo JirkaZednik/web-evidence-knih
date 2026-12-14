@@ -12,7 +12,15 @@ docker compose up --build
 
 Aplikace poběží na <http://localhost:8080>. Databáze se vytvoří automaticky při prvním startu.
 
-Port a přístupy k databázi lze změnit v souboru `.env` (vzor je v `.env.example`).
+## Administrace
+
+Administrace je na <http://localhost:8080/admin>. Výchozí přihlášení:
+
+| Uživatel | Heslo |
+|---|---|
+| `admin` | `admin123` |
+
+Port, přístupy k databázi i přihlašovací údaje lze změnit v souboru `.env` (vzor a návod na vygenerování hashe hesla je v `.env.example`).
 
 ## Vývoj
 

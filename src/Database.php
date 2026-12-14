@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App;
 
 use PDO;
-use RuntimeException;
 
 final class Database
 {
@@ -16,26 +15,15 @@ final class Database
     {
         $dsn = sprintf(
             'mysql:host=%s;dbname=%s;charset=utf8mb4',
-            self::env('DB_HOST'),
-            self::env('DB_NAME'),
+            Env::get('DB_HOST'),
+            Env::get('DB_NAME'),
         );
 
-        return new PDO($dsn, self::env('DB_USER'), self::env('DB_PASSWORD'), [
+        return new PDO($dsn, Env::get('DB_USER'), Env::get('DB_PASSWORD'), [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             // Real prepared statements instead of emulated ones
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
-    }
-
-    private static function env(string $name): string
-    {
-        $value = getenv($name);
-
-        if ($value === false || $value === '') {
-            throw new RuntimeException("Environment variable {$name} is not set.");
-        }
-
-        return $value;
     }
 }

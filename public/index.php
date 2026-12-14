@@ -2,27 +2,72 @@
 
 declare(strict_types=1);
 
+use App\Controller\AuthController;
 use App\Controller\CatalogController;
 use App\Database;
+use App\Env;
 use App\Http\NotFoundException;
+use App\Http\Response;
 use App\Http\Router;
+use App\Http\Session;
 use App\Repository\BookRepository;
+use App\Security\Auth;
+use App\Security\Csrf;
 use App\View\View;
 
 // Front controller – every request except static files ends up here.
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 $view = new View(dirname(__DIR__) . '/templates');
+$method = $_SERVER['REQUEST_METHOD'];
+$uri = $_SERVER['REQUEST_URI'];
 
 try {
+    // Only the administration needs a session, public pages stay cookie-free
+    $session = str_starts_with($uri, '/admin') ? Session::start() : new Session();
+    $auth = new Auth($session, Env::get('ADMIN_USERNAME'), Env::get('ADMIN_PASSWORD_HASH'));
+    $csrf = new Csrf($session);
+    $view->share(['auth' => $auth, 'csrf' => $csrf]);
+
+    // Every POST form must carry a valid CSRF token
+    if ($method === 'POST' && !$csrf->isValid($_POST[Csrf::FIELD] ?? null)) {
+        http_response_code(400);
+        echo $view->render('errors/csrf', ['title' => 'Platnost formuláře vypršela']);
+
+        return;
+    }
+
+    // Wraps an administration handler so it is reachable only after login
+    $admin = static fn (callable $handler): callable => static function (mixed ...$args) use ($auth, $handler): string {
+        if (!$auth->isLoggedIn()) {
+            Response::redirect('/admin/prihlaseni');
+        }
+
+        return $handler(...$args);
+    };
+
     $books = new BookRepository(Database::connectFromEnvironment());
     $catalog = new CatalogController($books, $view);
+    $authController = new AuthController($auth, $session, $view);
 
     $router = new Router();
+
+    // Public part
     $router->get('/', $catalog->index(...));
     $router->get('/kniha/{id}', fn (string $id): string => $catalog->show((int) $id));
 
-    echo $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
+    // Administration
+    $router->get('/admin/prihlaseni', $authController->showLogin(...));
+    $router->post('/admin/prihlaseni', $authController->login(...));
+    $router->post('/admin/odhlaseni', $admin($authController->logout(...)));
+    $router->get('/admin', $admin(fn (): never => Response::redirect('/admin/kniha/nova')));
+    $router->get('/admin/kniha/nova', $admin(fn (): string => $view->render(
+        'admin/book-form',
+        ['title' => 'Přidat knihu', 'activeNav' => '/admin/kniha/nova'],
+        'admin/layout',
+    )));
+
+    echo $router->dispatch($method, $uri);
 } catch (NotFoundException) {
     http_response_code(404);
     echo $view->render('errors/404', ['title' => 'Stránka nenalezena']);

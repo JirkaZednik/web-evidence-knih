@@ -10,8 +10,21 @@ namespace App\View;
  */
 final class View
 {
+    /** @var array<string, mixed> Data available in every template */
+    private array $shared = [];
+
     public function __construct(private readonly string $templateDir)
     {
+    }
+
+    /**
+     * Makes values (e.g. the CSRF service) available to all templates.
+     *
+     * @param array<string, mixed> $data
+     */
+    public function share(array $data): void
+    {
+        $this->shared = [...$this->shared, ...$data];
     }
 
     /**
@@ -33,7 +46,7 @@ final class View
      */
     public function partial(string $template, array $data = []): string
     {
-        extract($data, EXTR_SKIP);
+        extract([...$this->shared, ...$data], EXTR_SKIP);
         ob_start();
 
         try {
