@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Controller\AuthController;
+use App\Controller\BookController;
 use App\Controller\CatalogController;
 use App\Database;
 use App\Env;
@@ -13,6 +14,7 @@ use App\Http\Session;
 use App\Repository\BookRepository;
 use App\Security\Auth;
 use App\Security\Csrf;
+use App\Validation\BookValidator;
 use App\View\View;
 
 // Front controller – every request except static files ends up here.
@@ -49,6 +51,7 @@ try {
     $books = new BookRepository(Database::connectFromEnvironment());
     $catalog = new CatalogController($books, $view);
     $authController = new AuthController($auth, $session, $view);
+    $bookController = new BookController($books, new BookValidator((int) date('Y')), $session, $view);
 
     $router = new Router();
 
@@ -61,11 +64,8 @@ try {
     $router->post('/admin/prihlaseni', $authController->login(...));
     $router->post('/admin/odhlaseni', $admin($authController->logout(...)));
     $router->get('/admin', $admin(fn (): never => Response::redirect('/admin/kniha/nova')));
-    $router->get('/admin/kniha/nova', $admin(fn (): string => $view->render(
-        'admin/book-form',
-        ['title' => 'Přidat knihu', 'activeNav' => '/admin/kniha/nova'],
-        'admin/layout',
-    )));
+    $router->get('/admin/kniha/nova', $admin($bookController->create(...)));
+    $router->post('/admin/kniha/nova', $admin($bookController->store(...)));
 
     echo $router->dispatch($method, $uri);
 } catch (NotFoundException) {
