@@ -1,0 +1,9 @@
+// Vstupní soubor stylů – jednotlivé části se přidávají v dalších krocích
+@use "abstracts/tokens" as *;
+
+body {
+  margin: 0;
+  background: $color-cloud;
+  color: $color-ink;
+  font-family: $font-body;
+}

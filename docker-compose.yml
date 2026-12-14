@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-evidence_knih}
+      DB_USER: ${DB_USER:-knihy}
+      DB_PASSWORD: ${DB_PASSWORD:-knihy}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-evidence_knih}
+      MARIADB_USER: ${DB_USER:-knihy}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-knihy}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:

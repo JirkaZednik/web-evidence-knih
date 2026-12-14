@@ -1,0 +1,7 @@
+RewriteEngine On
+
+# Existující soubory (CSS, JS, obrázky) se servírují přímo,
+# vše ostatní zpracuje front controller index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

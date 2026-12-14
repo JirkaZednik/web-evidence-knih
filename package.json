@@ -1,0 +1,12 @@
+{
+  "name": "web-evidence-knih",
+  "private": true,
+  "description": "Frontend build – kompilace SCSS",
+  "scripts": {
+    "build": "sass assets/scss/main.scss public/assets/css/main.css --style=compressed --no-source-map",
+    "watch": "sass assets/scss/main.scss public/assets/css/main.css --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

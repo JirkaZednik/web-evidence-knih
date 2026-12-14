@@ -1,2 +1,23 @@
 # web-evidence-knih
-Webová aplikace pro evidenci knih. Aplikace se bude skládat z veřejné a administrační části.
+
+Webová aplikace pro evidenci knih. Aplikace se skládá z veřejné a administrační části.
+
+## Spuštění
+
+Potřeba je pouze [Docker](https://www.docker.com/products/docker-desktop/) (Docker Desktop nebo Docker Engine s Compose).
+
+```bash
+docker compose up --build
+```
+
+Aplikace poběží na <http://localhost:8080>. Databáze se vytvoří automaticky při prvním startu.
+
+Port a přístupy k databázi lze změnit v souboru `.env` (vzor je v `.env.example`).
+
+## Vývoj
+
+```bash
+composer install   # PHP závislosti včetně PHPUnit
+npm install        # Sass
+npm run watch      # průběžná kompilace SCSS
+```
