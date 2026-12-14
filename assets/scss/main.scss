@@ -1,5 +1,5 @@
-// Vstupní soubor stylů – jednotlivé části se přidávají v dalších krocích
-@use "abstracts/tokens" as *;
+// Stylesheet entry point – partials are added in later steps
+@use "variables/global-variables" as *;
 
 body {
   margin: 0;

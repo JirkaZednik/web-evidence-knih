@@ -1,6 +1,6 @@
-// Design tokeny – jediný zdroj barev, písma a rozměrů (podle UI návrhu)
+// Global design variables – single source of colors, fonts and sizes (from the UI design)
 
-// Barvy
+// Colors
 $color-navy: #0F2257;
 $color-ink: #141A33;
 $color-muted: #4B5470;
@@ -12,11 +12,11 @@ $color-accent: #C8412B;
 $color-accent-text: #B23A26;
 $color-star: #E0A325;
 
-// Písmo
+// Typography
 $font-display: "Fraunces", Georgia, serif;
 $font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-// Rozměry
+// Sizes
 $container-width: 1200px;
 $radius-sm: 10px;
 $radius-md: 14px;

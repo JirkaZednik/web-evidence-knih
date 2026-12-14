@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-// Front controller – všechny požadavky (kromě statických souborů) vedou sem.
+// Front controller – every request except static files ends up here.
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-// Dočasná stránka ověřující, že kontejner běží. V dalších krocích ji nahradí router.
+// Temporary page confirming the container runs. Replaced by the router in a later step.
 ?>
 <!doctype html>
 <html lang="cs">

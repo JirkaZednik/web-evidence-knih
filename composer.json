@@ -1,6 +1,6 @@
 {
     "name": "jirkazednik/web-evidence-knih",
-    "description": "Webová aplikace pro evidenci knih",
+    "description": "Book catalogue web application",
     "type": "project",
     "license": "proprietary",
     "require": {

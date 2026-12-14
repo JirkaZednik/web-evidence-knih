@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# 1) Kompilace SCSS do CSS
+# 1) Compile SCSS to CSS
 FROM node:22-alpine AS assets
 WORKDIR /build
 COPY package.json package-lock.json ./
@@ -8,13 +8,13 @@ RUN npm ci --no-audit --no-fund
 COPY assets ./assets
 RUN npm run build
 
-# 2) PHP závislosti (bez vývojových balíčků)
+# 2) PHP dependencies (without dev packages)
 FROM composer:2 AS vendor
 WORKDIR /build
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --no-progress --prefer-dist
 
-# 3) Výsledný obraz: PHP 8.3 + Apache
+# 3) Final image: PHP 8.3 + Apache
 FROM php:8.3-apache
 
 RUN docker-php-ext-install pdo_mysql \
