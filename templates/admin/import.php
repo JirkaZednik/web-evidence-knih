@@ -78,10 +78,18 @@ use App\Security\Csrf;
         <input type="hidden" name="<?= Csrf::FIELD ?>" value="<?= e($csrf->token()) ?>">
         <h2 class="import-option__title">Vlastní soubor</h2>
         <label class="dropzone">
+            <span class="dropzone__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+            </span>
             <span class="dropzone__title">Přetáhněte soubor sem</span>
-            <span class="dropzone__hint">nebo vyberte z počítače · pouze .json, max. 2 MB</span>
-            <input class="dropzone__input" type="file" name="file" accept=".json,application/json" required>
+            <span class="dropzone__hint">nebo <span class="dropzone__link">vyberte z počítače</span> · pouze .json, max. 2 MB</span>
+            <span class="dropzone__file" data-dropzone-file hidden></span>
+            <input class="dropzone__input" type="file" name="file" accept=".json,application/json" required
+                   data-max-bytes="<?= App\Controller\ImportController::MAX_UPLOAD_BYTES ?>">
         </label>
+        <p class="field__error" data-dropzone-error role="alert" hidden></p>
         <button class="button button--outline" type="submit">Nahrát a importovat</button>
     </form>
 </div>
+
+<script type="module" src="/assets/js/import.js"></script>

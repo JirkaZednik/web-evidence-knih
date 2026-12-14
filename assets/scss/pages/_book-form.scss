@@ -1,0 +1,59 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+.book-form-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.book-form {
+  display: flex;
+  flex: 999 1 480px;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+
+  .alert {
+    margin: 0;
+  }
+}
+
+// Live preview of the catalog card; hidden on small screens to keep the form short
+.book-preview {
+  display: none;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 260px;
+
+  @include from($breakpoint-md) {
+    display: flex;
+  }
+
+  &__label {
+    margin: 0;
+    color: $color-muted;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__note {
+    margin: 0;
+    color: $color-muted;
+    font-size: 13px;
+  }
+
+  .cover {
+    padding: 22px 20px;
+    box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.12), $shadow-cover;
+  }
+
+  .cover__title {
+    font-size: 26px;
+  }
+}

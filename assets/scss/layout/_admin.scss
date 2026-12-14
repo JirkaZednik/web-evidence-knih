@@ -1,0 +1,112 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+// Sidebar + content; on narrow screens the sidebar sits on top
+.admin {
+  display: flex;
+  flex-direction: column;
+
+  @include from($breakpoint-md) {
+    flex-direction: row;
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 1px solid $color-line;
+
+    @include from($breakpoint-md) {
+      position: sticky;
+      top: 0;
+      flex: 0 0 248px;
+      gap: 28px;
+      height: 100vh;
+      padding: 28px 20px;
+      border-right: 1px solid $color-line;
+      border-bottom: 0;
+    }
+
+    .brand {
+      padding-inline: 8px;
+    }
+
+    .brand__mark {
+      background: $color-navy;
+      color: $color-on-navy;
+    }
+
+    .brand__name {
+      font-size: 20px;
+    }
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 12px;
+    color: $color-muted;
+    font-size: 14px;
+
+    @include from($breakpoint-md) {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid $color-line;
+    }
+
+    strong {
+      color: $color-ink;
+    }
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 20px 72px;
+
+    @include from($breakpoint-md) {
+      padding: 40px 48px 72px;
+    }
+  }
+
+  &__content {
+    max-width: 1000px;
+  }
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-weight: 500;
+
+  @include from($breakpoint-md) {
+    flex-direction: column;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: $control-height;
+    padding: 0 12px;
+    border-radius: $radius-sm;
+
+    &:hover {
+      background: $color-chip-bg;
+    }
+
+    &[aria-current="page"] {
+      background: $color-navy;
+      color: $color-on-navy;
+    }
+  }
+}
+
+.page-title {
+  margin-bottom: 10px;
+  font-size: clamp(36px, 5vw, 48px);
+}

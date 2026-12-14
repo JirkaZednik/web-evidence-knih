@@ -1,0 +1,120 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+// Login: navy panel with decoration on the left, form on the right
+.auth-page {
+  display: flex;
+  flex-direction: column;
+
+  @include from($breakpoint-md) {
+    flex-direction: row;
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 28px 24px;
+    background: $color-navy;
+    color: $color-on-navy;
+
+    @include from($breakpoint-md) {
+      flex: 1 1 50%;
+      gap: 48px;
+      padding: 48px 56px;
+    }
+  }
+
+  // Book spines – only on large screens, where there is room for decoration
+  &__books {
+    display: none;
+    align-items: flex-end;
+    gap: 10px;
+
+    @include from($breakpoint-md) {
+      display: flex;
+    }
+
+    span {
+      width: 44px;
+      height: 220px;
+      border-radius: 4px;
+      background: $color-spine-yellow;
+
+      &:nth-child(2) {
+        width: 34px;
+        height: 180px;
+        background: $color-spine-blue;
+      }
+
+      &:nth-child(3) {
+        width: 52px;
+        height: 250px;
+        background: $color-accent;
+      }
+
+      &:nth-child(4) {
+        width: 38px;
+        height: 200px;
+        margin-left: 6px;
+        background: $color-spine-green;
+        transform: rotate(-8deg);
+        transform-origin: bottom left;
+      }
+    }
+  }
+
+  &__claim {
+    color: $color-on-navy-muted;
+
+    p {
+      max-width: 380px;
+      margin: 0;
+    }
+
+    p + p {
+      margin-top: 14px;
+    }
+  }
+
+  &__claim-title {
+    color: $color-on-navy;
+    font-family: $font-display;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.08;
+  }
+
+  &__main {
+    display: flex;
+    flex: 1 1 50%;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
+
+  &__title {
+    font-size: 40px;
+  }
+
+  .muted {
+    margin: 8px 0 0;
+  }
+
+  .alert {
+    margin: 0;
+  }
+
+  .back-link {
+    align-self: center;
+    font-size: 14px;
+  }
+}

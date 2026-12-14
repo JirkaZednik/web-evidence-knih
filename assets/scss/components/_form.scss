@@ -1,0 +1,165 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+.card {
+  padding: 24px;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background: $color-surface;
+
+  @include from($breakpoint-sm) {
+    padding: 32px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &__label {
+    padding: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 16px;
+    border: 1px solid $color-line-strong;
+    border-radius: 12px;
+    background: $color-surface;
+    font-size: 16px;
+    transition: border-color $transition, box-shadow $transition;
+
+    &:focus {
+      outline: none;
+      border-color: $color-ink;
+      box-shadow: $shadow-focus;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: $color-accent;
+      background: $color-error-field-bg;
+    }
+  }
+
+  textarea.field__input {
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  &__hint {
+    align-self: flex-end;
+    color: $color-muted;
+    font-size: 13px;
+  }
+
+  &__error {
+    margin: 0;
+    color: $color-accent-text;
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.required {
+  color: $color-accent-text;
+}
+
+.form-row {
+  display: grid;
+  gap: 22px;
+
+  @include from($breakpoint-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 22px;
+  border-top: 1px solid $color-line-soft;
+}
+
+.link-button {
+  min-height: $control-height;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-accent-text;
+  font-size: 14px;
+  font-weight: 500;
+  @include focus-ring;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Star rating built from radio buttons: checking or hovering star N highlights stars 1..N
+.rating-input {
+  &__options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $control-height;
+    height: $control-height;
+    border-radius: $radius-sm;
+    cursor: pointer;
+
+    &:has(:focus-visible) {
+      outline: 3px solid $color-navy;
+    }
+
+    &--none {
+      margin-left: 8px;
+      padding: 0 14px;
+      border: 1px solid $color-line-strong;
+      color: $color-muted;
+      font-size: 14px;
+
+      &:has(:checked) {
+        border-color: $color-ink;
+        color: $color-ink;
+        font-weight: 500;
+      }
+    }
+  }
+
+  &__star {
+    fill: $color-line;
+    transition: fill $transition, transform $transition;
+  }
+
+  // Checked stars, unless the pointer is over the options (then the hover preview applies)
+  @for $stars from 1 through 5 {
+    &__options:not(:has(&__option:hover)):has(&__option:nth-child(#{$stars}) :checked) &__option:nth-child(-n + #{$stars}) &__star {
+      fill: $color-star;
+    }
+  }
+
+  @for $stars from 1 through 5 {
+    &__options:has(&__option:nth-child(#{$stars}):hover) &__option:nth-child(-n + #{$stars}) &__star {
+      fill: $color-star;
+    }
+  }
+
+  &__option:hover &__star {
+    transform: scale(1.1);
+  }
+}

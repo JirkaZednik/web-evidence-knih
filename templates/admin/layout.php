@@ -8,9 +8,11 @@
  * @var App\Security\Auth $auth
  * @var App\Security\Csrf $csrf
  */
+// Path => [label, SVG icon paths]
 $navItems = [
-    '/admin/kniha/nova' => 'Přidat knihu',
-    '/admin/import' => 'Import books.json',
+    '/admin/kniha/nova' => ['Přidat knihu', '<path d="M12 5v14M5 12h14"/>'],
+    '/admin/import' => ['Import books.json', '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>'],
+    '/' => ['Veřejný katalog', '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>'],
 ];
 ?>
 <!doctype html>
@@ -28,10 +30,12 @@ $navItems = [
         </a>
 
         <nav class="admin-nav" aria-label="Administrace">
-            <?php foreach ($navItems as $href => $label): ?>
-                <a class="admin-nav__link" href="<?= $href ?>"<?= $href === $activeNav ? ' aria-current="page"' : '' ?>><?= $label ?></a>
+            <?php foreach ($navItems as $href => [$label, $icon]): ?>
+                <a class="admin-nav__link" href="<?= $href ?>"<?= $href === $activeNav ? ' aria-current="page"' : '' ?>>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $icon ?></svg>
+                    <?= $label ?>
+                </a>
             <?php endforeach; ?>
-            <a class="admin-nav__link" href="/">Veřejný katalog</a>
         </nav>
 
         <div class="admin__user">
@@ -44,7 +48,9 @@ $navItems = [
     </aside>
 
     <main class="admin__main">
-        <?= $content ?>
+        <div class="admin__content">
+            <?= $content ?>
+        </div>
     </main>
 </body>
 </html>

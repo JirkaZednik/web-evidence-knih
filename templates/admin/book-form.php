@@ -33,6 +33,7 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
     </div>
 <?php endif; ?>
 
+<div class="book-form-layout">
 <form class="card book-form" method="post" action="/admin/kniha/nova" data-book-form>
     <?php if ($errors !== []): ?>
         <div class="alert alert--error" role="alert">
@@ -79,12 +80,13 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
         <div class="rating-input__options">
             <?php for ($stars = 1; $stars <= BookValidator::MAX_RATING; $stars++): ?>
                 <label class="rating-input__option">
-                    <input type="radio" name="rating" value="<?= $stars ?>"<?= $values['rating'] === (string) $stars ? ' checked' : '' ?>>
-                    <span><?= $stars ?> z 5</span>
+                    <input class="visually-hidden" type="radio" name="rating" value="<?= $stars ?>"<?= $values['rating'] === (string) $stars ? ' checked' : '' ?>>
+                    <svg class="rating-input__star" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                    <span class="visually-hidden"><?= $stars ?> z 5</span>
                 </label>
             <?php endfor; ?>
             <label class="rating-input__option rating-input__option--none">
-                <input type="radio" name="rating" value=""<?= $values['rating'] === '' ? ' checked' : '' ?>>
+                <input class="visually-hidden" type="radio" name="rating" value=""<?= $values['rating'] === '' ? ' checked' : '' ?>>
                 <span>Bez hodnocení</span>
             </label>
         </div>
@@ -95,6 +97,7 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
         <label class="field__label" for="annotation">Anotace</label>
         <textarea class="field__input" id="annotation" name="annotation" rows="5"
                   maxlength="<?= BookValidator::MAX_ANNOTATION_LENGTH ?>"<?= $errorAttributes('annotation') ?>><?= e($values['annotation']) ?></textarea>
+        <span class="field__hint" data-annotation-counter><?= mb_strlen($values['annotation']) ?> / <?= BookValidator::MAX_ANNOTATION_LENGTH ?> znaků</span>
         <?php if (isset($errors['annotation'])): ?><p class="field__error" id="annotation-error"><?= e($errors['annotation']) ?></p><?php endif; ?>
     </div>
 
@@ -102,3 +105,16 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
         <button class="button button--primary" type="submit">Uložit knihu</button>
     </div>
 </form>
+
+<!-- Live preview of the catalog card, updated by admin-form.js -->
+<aside class="book-preview" data-book-preview aria-hidden="true">
+    <p class="book-preview__label">Náhled v katalogu</p>
+    <div class="cover cover--preview" style="--cover-bg: #C8412B; --cover-text: #FFF4EC">
+        <span class="cover__author" data-preview-author data-placeholder="Autor"><?= e($values['author']) ?: 'Autor' ?></span>
+        <span class="cover__title" data-preview-title data-placeholder="Název knihy"><?= e($values['title']) ?: 'Název knihy' ?></span>
+    </div>
+    <p class="book-preview__note">Barva obálky se v katalogu určí podle názvu knihy.</p>
+</aside>
+</div>
+
+<script type="module" src="/assets/js/admin-form.js"></script>
