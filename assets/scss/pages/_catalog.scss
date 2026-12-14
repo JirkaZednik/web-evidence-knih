@@ -1,0 +1,5 @@
+// Grid and table views of the catalog; the active one is set by data-view on the container
+.catalog[data-view="grid"] .table-wrap,
+.catalog[data-view="table"] .book-grid {
+  display: none;
+}

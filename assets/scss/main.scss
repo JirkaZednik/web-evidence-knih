@@ -1,5 +1,7 @@
 // Stylesheet entry point – partials are added in later steps
 @use "variables/global-variables" as *;
+@use "base/utilities";
+@use "pages/catalog";
 
 body {
   margin: 0;
