@@ -1,0 +1,156 @@
+[
+    {
+        "title": "Krakatit",
+        "author": "Karel Čapek",
+        "year": 1924,
+        "annotation": "Chemik Prokop vynalezne výbušninu nesmírné síly a ztratí nad ní kontrolu. Román o odpovědnosti vědce, touze po moci a lásce.",
+        "rating": 4.4
+    },
+    {
+        "title": "Válka s mloky",
+        "author": "Karel Čapek",
+        "year": 1936,
+        "annotation": "Satira o objevu inteligentních mloků, z nichž lidé udělají levnou pracovní sílu, dokud se mloci nestanou hrozbou pro celé lidstvo.",
+        "rating": 4.6
+    },
+    {
+        "title": "R.U.R.",
+        "author": "Karel Čapek",
+        "year": 1920,
+        "annotation": "Divadelní hra o továrně na umělé lidi, která světu poprvé dala slovo robot.",
+        "rating": 4.2
+    },
+    {
+        "title": "Bylo nás pět",
+        "author": "Karel Poláček",
+        "year": 1946,
+        "annotation": "Humorné vyprávění kluka Péti Bajzy o partě kamarádů z malého města, plné dětské fantazie a laskavého humoru.",
+        "rating": 4.7
+    },
+    {
+        "title": "Babička",
+        "author": "Božena Němcová",
+        "year": 1855,
+        "annotation": "Obrazy venkovského života v Babiččině údolí, kde moudrá babička vede vnoučata k laskavosti a úctě k tradicím.",
+        "rating": 4.0
+    },
+    {
+        "title": "Saturnin",
+        "author": "Zdeněk Jirotka",
+        "year": 1942,
+        "annotation": "Vypravěč si najme sluhu Saturnina, který mu svými nápady obrátí poklidný život vzhůru nohama. Klasika českého humoru.",
+        "rating": 4.8
+    },
+    {
+        "title": "Spalovač mrtvol",
+        "author": "Ladislav Fuks",
+        "year": 1967,
+        "annotation": "Psychologický horor o zaměstnanci krematoria Kopfrkinglovi, z něhož se pod vlivem nacistické ideologie stává vrah.",
+        "rating": 4.5
+    },
+    {
+        "title": "Žert",
+        "author": "Milan Kundera",
+        "year": 1967,
+        "annotation": "Nevinný žert na pohlednici zničí Ludvíku Jahnovi život. O mnoho let později se rozhodne pomstít.",
+        "rating": 4.1
+    },
+    {
+        "title": "Nesnesitelná lehkost bytí",
+        "author": "Milan Kundera",
+        "year": 1984,
+        "annotation": "Příběh lásky a nevěry v Praze kolem roku 1968, prokládaný filozofickými úvahami o lehkosti a tíze lidského života.",
+        "rating": 4.3
+    },
+    {
+        "title": "Osudy dobrého vojáka Švejka za světové války",
+        "author": "Jaroslav Hašek",
+        "year": 1921,
+        "annotation": "Dobrý voják Švejk prochází první světovou válkou a svou zdánlivou prostoduchostí zesměšňuje rakousko-uherskou armádu i byrokracii.",
+        "rating": 4.6
+    },
+    {
+        "title": "Obsluhoval jsem anglického krále",
+        "author": "Bohumil Hrabal",
+        "year": 1971,
+        "annotation": "Číšník Jan Dítě vypráví o svém vzestupu a pádu od pikolíka po majitele hotelu na pozadí českých dějin 20. století.",
+        "rating": 4.5
+    },
+    {
+        "title": "Příliš hlučná samota",
+        "author": "Bohumil Hrabal",
+        "year": 1976,
+        "annotation": "Haňťa třicet pět let lisuje ve sběrně starý papír a zachraňuje z něj knihy, které pak čte.",
+        "rating": 4.4
+    },
+    {
+        "title": "Proces",
+        "author": "Franz Kafka",
+        "year": 1925,
+        "annotation": "Josef K. je jednoho rána zatčen, aniž by se dozvěděl proč, a marně se snaží proniknout do nepochopitelného soudního systému.",
+        "rating": 4.1
+    },
+    {
+        "title": "Malý princ",
+        "author": "Antoine de Saint-Exupéry",
+        "year": 1943,
+        "annotation": "Pilot ztroskotá na poušti a potká malého prince z cizí planety. Poetický příběh o přátelství, lásce a pohledu na svět dětskýma očima.",
+        "rating": 4.7
+    },
+    {
+        "title": "1984",
+        "author": "George Orwell",
+        "year": 1949,
+        "annotation": "Winston Smith žije ve státě, kde Velký bratr sleduje každý krok a přepisuje minulost. Antiutopie o totalitní moci.",
+        "rating": 4.7
+    },
+    {
+        "title": "Farma zvířat",
+        "author": "George Orwell",
+        "year": 1945,
+        "annotation": "Zvířata vyženou farmáře a založí vlastní spravedlivou společnost, kterou si ale brzy přivlastní prasata.",
+        "rating": 4.5
+    },
+    {
+        "title": "Mistr a Markétka",
+        "author": "Michail Bulgakov",
+        "year": 1967,
+        "annotation": "Ďábel přijíždí do Moskvy třicátých let a rozpoutá chaos. Současně se odvíjí příběh spisovatele Mistra a jeho milované Markéty.",
+        "rating": 4.6
+    },
+    {
+        "title": "Sto roků samoty",
+        "author": "Gabriel García Márquez",
+        "year": 1967,
+        "annotation": "Sága rodu Buendíů v bájném městečku Macondo, v níž se mísí každodennost se zázraky.",
+        "rating": 4.3
+    },
+    {
+        "title": "Pán much",
+        "author": "William Golding",
+        "year": 1954,
+        "annotation": "Skupina chlapců ztroskotá na pustém ostrově a jejich pokus o vlastní řád se postupně mění v krutost.",
+        "rating": 4.0
+    },
+    {
+        "title": "Stařec a moře",
+        "author": "Ernest Hemingway",
+        "year": 1952,
+        "annotation": "Starý rybář Santiago svádí na otevřeném moři mnohadenní souboj s obrovskou rybou.",
+        "rating": 4.2
+    },
+    {
+        "title": "Jméno růže",
+        "author": "Umberto Eco",
+        "year": 1980,
+        "annotation": "Ve středověkém klášteře dochází k sérii záhadných úmrtí, které vyšetřuje františkán Vilém z Baskervillu.",
+        "rating": 4.4
+    },
+    {
+        "title": "Hobit",
+        "author": "J. R. R. Tolkien",
+        "year": 1937,
+        "annotation": "Hobit Bilbo Pytlík se vydá s trpaslíky a čarodějem Gandalfem na výpravu za pokladem střeženým drakem Šmakem.",
+        "rating": 4.7
+    }
+]

@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Database;
+use App\Repository\BookRepository;
+
 // Front controller – every request except static files ends up here.
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-// Temporary page confirming the container runs. Replaced by the router in a later step.
+// Temporary page confirming the database connection. Replaced by the router in a later step.
+$bookCount = count((new BookRepository(Database::connectFromEnvironment()))->findAll());
 ?>
 <!doctype html>
 <html lang="cs">
@@ -17,6 +21,6 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 </head>
 <body>
     <h1>Evidence knih</h1>
-    <p>Aplikace běží na PHP <?= PHP_VERSION ?>.</p>
+    <p>Aplikace běží na PHP <?= PHP_VERSION ?>, databáze je připojená. Počet knih: <?= $bookCount ?>.</p>
 </body>
 </html>
