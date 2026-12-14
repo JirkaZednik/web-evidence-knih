@@ -20,4 +20,11 @@ Port a přístupy k databázi lze změnit v souboru `.env` (vzor je v `.env.exam
 composer install   # PHP závislosti včetně PHPUnit
 npm install        # Sass
 npm run watch      # průběžná kompilace SCSS
+composer test      # PHPUnit testy
+```
+
+Databázové schéma je v `database/schema.sql`. Spouští se jen při prvním startu, tedy když je databázový volume prázdný. Po změně schématu je potřeba databázi vytvořit znovu:
+
+```bash
+docker compose down -v && docker compose up --build
 ```
