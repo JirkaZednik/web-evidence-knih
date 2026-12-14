@@ -8,7 +8,7 @@ use App\Model\Book;
 use PDO;
 use Throwable;
 
-final class BookRepository
+final class BookRepository implements BookStore
 {
     public function __construct(private readonly PDO $pdo)
     {

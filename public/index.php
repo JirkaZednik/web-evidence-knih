@@ -5,12 +5,14 @@ declare(strict_types=1);
 use App\Controller\AuthController;
 use App\Controller\BookController;
 use App\Controller\CatalogController;
+use App\Controller\ImportController;
 use App\Database;
 use App\Env;
 use App\Http\NotFoundException;
 use App\Http\Response;
 use App\Http\Router;
 use App\Http\Session;
+use App\Import\BookImporter;
 use App\Repository\BookRepository;
 use App\Security\Auth;
 use App\Security\Csrf;
@@ -51,7 +53,14 @@ try {
     $books = new BookRepository(Database::connectFromEnvironment());
     $catalog = new CatalogController($books, $view);
     $authController = new AuthController($auth, $session, $view);
-    $bookController = new BookController($books, new BookValidator((int) date('Y')), $session, $view);
+    $validator = new BookValidator((int) date('Y'));
+    $bookController = new BookController($books, $validator, $session, $view);
+    $importController = new ImportController(
+        new BookImporter($books, $validator),
+        $session,
+        $view,
+        dirname(__DIR__) . '/data/books.json',
+    );
 
     $router = new Router();
 
@@ -66,6 +75,9 @@ try {
     $router->get('/admin', $admin(fn (): never => Response::redirect('/admin/kniha/nova')));
     $router->get('/admin/kniha/nova', $admin($bookController->create(...)));
     $router->post('/admin/kniha/nova', $admin($bookController->store(...)));
+    $router->get('/admin/import', $admin($importController->show(...)));
+    $router->post('/admin/import/pripraveny', $admin($importController->importBundled(...)));
+    $router->post('/admin/import/soubor', $admin($importController->importUpload(...)));
 
     echo $router->dispatch($method, $uri);
 } catch (NotFoundException) {

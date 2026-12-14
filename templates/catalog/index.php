@@ -53,7 +53,7 @@ use App\View\Cover;
     <?php if ($books === []): ?>
         <div class="empty-state">
             <p class="empty-state__title">Katalog je zatím prázdný</p>
-            <p>Knihy přidáte v <a href="/admin">administraci</a> – ručně nebo importem souboru books.json.</p>
+            <p>Knihy přidáte v administraci – <a href="/admin/kniha/nova">ručně</a> nebo <a href="/admin/import">importem souboru books.json</a>.</p>
         </div>
     <?php else: ?>
         <ul class="book-grid">
