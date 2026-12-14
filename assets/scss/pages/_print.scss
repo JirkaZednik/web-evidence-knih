@@ -1,0 +1,130 @@
+@use "../variables/global-variables" as *;
+
+// Print header exists only on paper
+.print-header {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    background: none;
+    color: $color-print-ink;
+    font-size: 11pt;
+  }
+
+  // Screen-only parts: navigation, hero with controls, grid, footer
+  .site-header,
+  .hero,
+  .site-footer,
+  .book-grid,
+  .back-link,
+  [data-catalog-empty] {
+    display: none;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .catalog {
+    padding: 0;
+  }
+
+  .print-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0 16px;
+    padding-bottom: 12pt;
+    border-bottom: 2px solid $color-print-ink;
+
+    &__brand {
+      grid-column: 1 / -1;
+      margin: 0 0 4pt;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    &__title {
+      font-size: 26pt;
+    }
+
+    &__meta {
+      margin: 0;
+      font-size: 9pt;
+      text-align: right;
+    }
+  }
+
+  // The table is printed whichever view is active on screen
+  .catalog[data-view] .table-wrap {
+    display: block;
+    margin-top: 16pt;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .book-table {
+    min-width: 0;
+    counter-reset: book;
+
+    th,
+    td {
+      padding: 6pt 8pt 6pt 0;
+      border-bottom: 1px solid $color-print-line;
+      color: $color-print-ink;
+    }
+
+    thead th {
+      border-bottom: 1px solid $color-print-ink;
+      color: $color-print-ink;
+      font-size: 9pt;
+    }
+
+    tbody tr {
+      break-inside: avoid;
+    }
+
+    tbody tr:hover {
+      background: none;
+    }
+
+    // Row numbers in front of the title
+    tbody th {
+      font-size: 11pt;
+
+      &::before {
+        counter-increment: book;
+        content: counter(book) ".";
+        display: inline-block;
+        min-width: 2.2em;
+        font-family: $font-body;
+        font-weight: 400;
+      }
+    }
+
+    &__rating {
+      display: none;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  // Book detail printed with Ctrl+P: browsers drop background colors,
+  // so the typographic cover would be just floating text
+  .cover--large {
+    display: none;
+  }
+}

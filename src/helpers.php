@@ -19,3 +19,15 @@ function format_rating(float $rating): string
 {
     return number_format($rating, 1, ',', '');
 }
+
+/**
+ * Picks the Czech plural form: 1 titul, 2–4 tituly, 0 and 5+ titulů.
+ */
+function czech_plural(int $count, string $one, string $few, string $many): string
+{
+    return match (true) {
+        $count === 1 => $one,
+        $count >= 2 && $count <= 4 => $few,
+        default => $many,
+    };
+}
