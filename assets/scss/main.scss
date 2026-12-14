@@ -1,11 +1,20 @@
-// Stylesheet entry point – partials are added in later steps
-@use "variables/global-variables" as *;
+// Stylesheet entry point
+@use "base/reset";
+@use "base/typography";
 @use "base/utilities";
-@use "pages/catalog";
 
-body {
-  margin: 0;
-  background: $color-cloud;
-  color: $color-ink;
-  font-family: $font-body;
-}
+@use "layout/container";
+@use "layout/site-header";
+@use "layout/site-footer";
+
+@use "components/button";
+@use "components/cover";
+@use "components/book-card";
+@use "components/rating";
+@use "components/toolbar";
+@use "components/table";
+@use "components/empty-state";
+
+@use "pages/catalog";
+@use "pages/detail";
+@use "pages/error";

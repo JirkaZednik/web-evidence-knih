@@ -1,0 +1,63 @@
+@use "../variables/global-variables" as *;
+
+// Scrolls horizontally on narrow screens instead of squeezing the columns
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid $color-line;
+  border-radius: 18px;
+  background: $color-surface;
+}
+
+.book-table,
+.data-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 14px 24px;
+    border-bottom: 1px solid $color-line-soft;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    border-bottom-color: $color-line;
+    color: $color-muted;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: $color-surface-subtle;
+  }
+}
+
+.book-table {
+  tbody th {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: 600;
+
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+
+  td {
+    color: $color-muted;
+  }
+
+  // Doubled class beats the generic "th, td" alignment above without !important
+  & &__number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}

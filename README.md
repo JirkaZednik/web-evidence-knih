@@ -39,6 +39,7 @@ composer install   # PHP závislosti včetně PHPUnit
 npm install        # Sass
 npm run watch      # průběžná kompilace SCSS
 composer test      # PHPUnit testy
+npm test           # testy JavaScriptu (Node 22+)
 ```
 
 Databázové schéma je v `database/schema.sql`. Spouští se jen při prvním startu, tedy když je databázový volume prázdný. Po změně schématu je potřeba databázi vytvořit znovu:

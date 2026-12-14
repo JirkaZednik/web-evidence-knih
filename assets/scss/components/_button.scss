@@ -1,0 +1,67 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: $control-height;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color $transition, border-color $transition;
+  @include focus-ring;
+
+  &--primary {
+    min-height: 50px;
+    padding-inline: 24px;
+    background: $color-accent;
+    color: $color-on-navy;
+    font-weight: 600;
+
+    &:hover {
+      background: $color-accent-hover;
+    }
+  }
+
+  &--outline {
+    border-color: $color-line-strong;
+    background: $color-surface;
+
+    &:hover {
+      border-color: $color-ink;
+    }
+  }
+
+  &--light {
+    background: $color-on-navy;
+    color: $color-navy;
+    font-weight: 600;
+
+    &:hover {
+      background: $color-cloud;
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+}
+
+// Pill-shaped variants in the navy header
+.site-header .button {
+  border-radius: $radius-pill;
+  @include focus-ring($color-on-navy);
+}
+
+.site-header .button--outline {
+  border-color: $color-on-navy-line;
+  background: transparent;
+
+  &:hover {
+    border-color: $color-on-navy;
+  }
+}

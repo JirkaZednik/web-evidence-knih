@@ -1,0 +1,104 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: $control-height;
+  color: $color-muted;
+  font-weight: 500;
+
+  &:hover {
+    color: $color-ink;
+  }
+}
+
+.detail {
+  padding-block: 32px 96px;
+
+  &__layout {
+    display: grid;
+    gap: 40px;
+    margin-top: 24px;
+
+    @include from($breakpoint-md) {
+      grid-template-columns: minmax(260px, 360px) minmax(0, 680px);
+      gap: 64px;
+      align-items: start;
+    }
+  }
+
+  .cover--large {
+    width: 100%;
+    max-width: 220px;
+
+    @include from($breakpoint-md) {
+      max-width: 360px;
+    }
+  }
+
+  &__title {
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 1;
+    overflow-wrap: break-word;
+  }
+
+  &__author {
+    margin: 14px 0 28px;
+    color: $color-muted;
+    font-size: 20px;
+  }
+
+  &__annotation {
+    margin-top: 40px;
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+      color: $color-ink-soft;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+  }
+}
+
+// Key facts in three bordered cells
+.facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  margin: 36px 0 0;
+  overflow: hidden;
+  border: 1px solid $color-line;
+  border-radius: 16px;
+  background: $color-line;
+
+  @include from($breakpoint-sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__item {
+    padding: 18px 20px;
+    background: $color-surface;
+  }
+
+  dt {
+    color: $color-muted;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 6px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+}

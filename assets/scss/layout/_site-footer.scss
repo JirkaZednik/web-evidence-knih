@@ -1,0 +1,8 @@
+@use "../variables/global-variables" as *;
+
+.site-footer {
+  border-top: 1px solid $color-line;
+  padding-block: 24px;
+  color: $color-muted;
+  font-size: 13px;
+}

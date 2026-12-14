@@ -1,0 +1,22 @@
+@use "../variables/global-variables" as *;
+
+.empty-state {
+  padding: 64px 24px;
+  border: 1px dashed $color-line-strong;
+  border-radius: 18px;
+  color: $color-muted;
+  text-align: center;
+
+  &__title {
+    margin: 0 0 6px;
+    color: $color-ink;
+    font-family: $font-display;
+    font-size: 22px;
+  }
+
+  a {
+    color: $color-accent-text;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}

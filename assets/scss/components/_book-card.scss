@@ -1,0 +1,78 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 36px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include from($breakpoint-sm) {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 44px 24px;
+  }
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  border-radius: 12px;
+
+  &:hover .cover {
+    transform: translateY(-4px);
+    box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.12), $shadow-cover;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__author {
+    color: $color-muted;
+    font-size: 16px;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 15px;
+  }
+}
+
+.chip {
+  padding: 3px 10px;
+  border-radius: $radius-pill;
+  background: $color-chip-bg;
+  color: $color-chip-text;
+  font-weight: 500;
+}
+
+// Star + number used on cards
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+
+  &::before {
+    content: "★";
+    color: $color-star;
+    font-size: 17px;
+    line-height: 1;
+  }
+}

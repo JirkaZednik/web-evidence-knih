@@ -110,3 +110,5 @@ use App\View\Cover;
         <p class="empty-state" data-catalog-empty hidden>Žádná kniha neodpovídá hledání.</p>
     <?php endif; ?>
 </main>
+
+<script type="module" src="/assets/js/catalog.js"></script>

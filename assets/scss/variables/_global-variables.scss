@@ -3,14 +3,33 @@
 // Colors
 $color-navy: #0F2257;
 $color-ink: #141A33;
+$color-ink-soft: #2A3150;
 $color-muted: #4B5470;
+$color-placeholder: #6B7390;
 $color-cloud: #F3F6FF;
 $color-surface: #FFFFFF;
+$color-surface-subtle: #F7F9FF;
 $color-line: #DCE3F5;
+$color-line-soft: #E8EDF9;
 $color-line-strong: #C9D3EC;
 $color-accent: #C8412B;
+$color-accent-hover: #A93522;
 $color-accent-text: #B23A26;
 $color-star: #E0A325;
+
+// Colors on the navy background
+$color-on-navy: #FFFFFF;
+$color-on-navy-muted: #C3CDEB;
+$color-on-navy-accent: #FF9A85;
+$color-on-navy-line: rgba(255, 255, 255, 0.28);
+
+// Status colors
+$color-chip-bg: #E4EAFA;
+$color-chip-text: #1E3A8A;
+$color-success-bg: #E6EEE6;
+$color-success-text: #2F5D3A;
+$color-error-bg: #FBEAE6;
+$color-error-text: #8E2A1A;
 
 // Typography
 $font-display: "Fraunces", Georgia, serif;
@@ -18,7 +37,18 @@ $font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
 // Sizes
 $container-width: 1200px;
+$container-padding: 24px;
 $radius-sm: 10px;
 $radius-md: 14px;
 $radius-lg: 20px;
+$radius-pill: 999px;
 $control-height: 44px;
+$field-height: 52px;
+
+// Breakpoints
+$breakpoint-sm: 600px;
+$breakpoint-md: 900px;
+
+// Effects
+$shadow-cover: 0 18px 30px -18px rgba(15, 34, 87, 0.45);
+$transition: 0.2s ease;

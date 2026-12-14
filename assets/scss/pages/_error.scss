@@ -1,0 +1,17 @@
+@use "../variables/global-variables" as *;
+
+.error-page {
+  padding-block: 96px;
+  text-align: center;
+
+  h1 {
+    font-size: clamp(36px, 6vw, 56px);
+  }
+
+  p:not(.eyebrow) {
+    max-width: 480px;
+    margin: 16px auto 32px;
+    color: $color-muted;
+    font-size: 17px;
+  }
+}
