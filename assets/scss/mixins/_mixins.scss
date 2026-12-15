@@ -7,6 +7,13 @@
   }
 }
 
+// Styles for screens narrower than $breakpoint
+@mixin until($breakpoint) {
+  @media (max-width: $breakpoint - 1px) {
+    @content;
+  }
+}
+
 // Visible keyboard focus, hidden for mouse clicks
 @mixin focus-ring($color: $color-navy) {
   &:focus-visible {

@@ -45,6 +45,7 @@ function initCatalog(catalog, toolbar) {
   const viewButtons = toolbar.querySelectorAll('[data-catalog-view]');
   const emptyMessage = catalog.querySelector('[data-catalog-empty]');
   const printCount = catalog.querySelector('[data-print-count]');
+  const featured = catalog.querySelector('[data-catalog-featured]');
 
   // The grid and the table body hold the same books and are filtered/sorted together
   const lists = [...catalog.querySelectorAll('.book-grid, .book-table tbody')];
@@ -63,6 +64,10 @@ function initCatalog(catalog, toolbar) {
     }
 
     emptyMessage.hidden = visibleCount > 0;
+    // "Top rated" would show books that do not match the search
+    if (featured) {
+      featured.hidden = searchInput.value.trim() !== '';
+    }
     // The printout lists only the books matching the search
     printCount.textContent = String(visibleCount);
   }

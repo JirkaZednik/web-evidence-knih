@@ -22,6 +22,8 @@
   .hero,
   .site-footer,
   .book-grid,
+  .featured,
+  .section-heading,
   .back-link,
   [data-catalog-empty] {
     display: none;
@@ -126,5 +128,13 @@
   // so the typographic cover would be just floating text
   .cover--large {
     display: none;
+  }
+
+  .detail__layout {
+    display: block;
+
+    > * + * {
+      margin-top: 16pt;
+    }
   }
 }

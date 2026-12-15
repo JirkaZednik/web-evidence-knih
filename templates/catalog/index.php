@@ -1,11 +1,9 @@
 <?php
-
-use App\View\Cover;
-
 /**
  * Book catalog. The grid is the default view, the table is used for the table view and printing.
  *
  * @var list<App\Model\Book> $books
+ * @var list<App\Model\Book> $topRated
  */
 ?>
 <section class="hero">
@@ -56,29 +54,29 @@ use App\View\Cover;
             <p>Knihy přidáte v administraci – <a href="/admin/kniha/nova">ručně</a> nebo <a href="/admin/import">importem souboru books.json</a>.</p>
         </div>
     <?php else: ?>
+        <?php if ($topRated !== []): ?>
+            <section class="featured" aria-labelledby="featured-title" data-catalog-featured>
+                <div class="featured__heading">
+                    <h2 class="section-title" id="featured-title">Nejlépe hodnocené</h2>
+                    <span class="featured__hint" aria-hidden="true">posuňte →</span>
+                </div>
+                <ol class="featured__list">
+                    <?php foreach ($topRated as $index => $book): ?>
+                        <li><?= $this->partial('partials/book-card', ['book' => $book, 'rank' => $index + 1]) ?></li>
+                    <?php endforeach; ?>
+                </ol>
+            </section>
+        <?php endif; ?>
+
+        <div class="section-heading">
+            <h2 class="section-title">Všechny knihy</h2>
+            <span class="muted"><?= count($books) ?> <?= czech_plural(count($books), 'titul', 'tituly', 'titulů') ?></span>
+        </div>
+
         <ul class="book-grid">
             <?php foreach ($books as $book): ?>
-                <?php $colors = Cover::colors($book->title) ?>
-                <li class="book-grid__item" data-book data-title="<?= e($book->title) ?>" data-author="<?= e($book->author) ?>" data-year="<?= $book->year ?>" data-rating="<?= $book->rating ?? 0 ?>">
-                    <a class="book-card" href="/kniha/<?= $book->id ?>">
-                        <span class="cover" style="--cover-bg: <?= $colors['background'] ?>; --cover-text: <?= $colors['text'] ?>" aria-hidden="true">
-                            <span class="cover__author"><?= e($book->author) ?></span>
-                            <span class="cover__title"><?= e($book->title) ?></span>
-                        </span>
-                        <span class="book-card__body">
-                            <span class="book-card__title"><?= e($book->title) ?></span>
-                            <span class="book-card__author"><?= e($book->author) ?></span>
-                            <span class="book-card__meta">
-                                <span class="chip"><?= $book->year ?></span>
-                                <?php if ($book->rating !== null): ?>
-                                    <span class="rating-badge">
-                                        <span class="visually-hidden">Hodnocení</span>
-                                        <?= format_rating($book->rating) ?>
-                                    </span>
-                                <?php endif; ?>
-                            </span>
-                        </span>
-                    </a>
+                <li data-book data-title="<?= e($book->title) ?>" data-author="<?= e($book->author) ?>" data-year="<?= $book->year ?>" data-rating="<?= $book->rating ?? 0 ?>">
+                    <?= $this->partial('partials/book-card', ['book' => $book]) ?>
                 </li>
             <?php endforeach; ?>
         </ul>

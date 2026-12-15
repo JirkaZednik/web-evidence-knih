@@ -1,18 +1,26 @@
 @use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
 
 // Five stars on the book detail
 .rating {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
 
   &__stars {
     display: flex;
-    gap: 3px;
+    gap: 2px;
   }
 
   &__star {
+    width: 16px;
+    height: 16px;
     fill: $color-line;
+
+    @include from($breakpoint-md) {
+      width: 18px;
+      height: 18px;
+    }
 
     &--filled {
       fill: $color-star;
@@ -20,11 +28,16 @@
   }
 
   &__value {
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 600;
+
+    @include from($breakpoint-md) {
+      font-size: 16px;
+    }
   }
 
   &__scale {
     color: $color-muted;
+    font-size: 14px;
   }
 }

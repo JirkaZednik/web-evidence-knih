@@ -3,6 +3,7 @@
 
 // Typographic book cover; colors come from App\View\Cover via --cover-bg / --cover-text
 .cover {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -14,7 +15,27 @@
   // Darker strip on the left imitates the book spine
   box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.12);
   overflow: hidden;
-  transition: transform $transition, box-shadow $transition;
+
+  // Gloss and a thin inner frame make the flat color read as a printed cover
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.08));
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 7px 7px 7px 11px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    opacity: 0.28;
+  }
+
+  > * {
+    position: relative;
+  }
 
   &__author {
     font-size: 10px;
@@ -43,25 +64,63 @@
     }
   }
 
+  // Thumbnail in a card: title only
+  &--small {
+    justify-content: flex-end;
+    padding: 10px 8px 10px 14px;
+    border-radius: 2px 8px 8px 2px;
+    box-shadow: inset 5px 0 0 rgba(0, 0, 0, 0.16), $shadow-cover;
+
+    // Too narrow for text on mobile: just the colored book
+    .cover__title {
+      display: none;
+      font-size: 11px;
+
+      &::before {
+        display: none;
+      }
+
+      @include from($breakpoint-sm) {
+        display: block;
+      }
+    }
+  }
+
+  // Book detail: 110 px next to the heading on mobile, 240 px column on desktop
   &--large {
-    padding: 24px 20px;
-    border-radius: 8px 20px 20px 8px;
-    box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.14), 0 40px 60px -36px rgba(15, 34, 87, 0.55);
+    padding: 12px 10px 10px 16px;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: inset 5px 0 0 rgba(0, 0, 0, 0.14), 0 18px 24px -16px rgba(15, 34, 87, 0.55);
 
     .cover__author {
-      font-size: 12px;
+      font-size: 8px;
     }
 
     .cover__title {
-      font-size: 32px;
-      line-height: 1.02;
+      font-size: 17px;
+      line-height: 1.05;
+
+      &::before {
+        display: none;
+      }
     }
 
     @include from($breakpoint-md) {
-      padding: 34px 30px;
+      padding: 22px 20px 20px 26px;
+      border-radius: 6px 16px 16px 6px;
+      box-shadow: inset 7px 0 0 rgba(0, 0, 0, 0.14), 0 28px 40px -26px rgba(15, 34, 87, 0.55);
+
+      .cover__author {
+        font-size: 11px;
+      }
 
       .cover__title {
-        font-size: 44px;
+        font-size: 32px;
+        line-height: 1.02;
+
+        &::before {
+          display: block;
+        }
       }
     }
   }

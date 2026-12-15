@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Http\NotFoundException;
+use App\Model\Book;
 use App\Repository\BookRepository;
 use App\View\View;
 
@@ -21,9 +22,12 @@ final class CatalogController
 
     public function index(): string
     {
+        $books = $this->books->findAll();
+
         return $this->view->render('catalog/index', [
             'title' => 'Katalog',
-            'books' => $this->books->findAll(),
+            'books' => $books,
+            'topRated' => self::topRated($books),
             'printable' => true,
         ]);
     }
@@ -36,5 +40,24 @@ final class CatalogController
             'title' => $book->title,
             'book' => $book,
         ]);
+    }
+
+    /**
+     * Highest-rated books for the featured section. Ties keep the alphabetical order of the list
+     * (usort is stable); a small catalog gets none, the section would only repeat it.
+     *
+     * @param list<Book> $books
+     * @return list<Book>
+     */
+    private static function topRated(array $books, int $limit = 3): array
+    {
+        if (count($books) <= 2 * $limit) {
+            return [];
+        }
+
+        $rated = array_filter($books, static fn (Book $book): bool => $book->rating !== null);
+        usort($rated, static fn (Book $a, Book $b): int => $b->rating <=> $a->rating);
+
+        return array_slice($rated, 0, $limit);
     }
 }

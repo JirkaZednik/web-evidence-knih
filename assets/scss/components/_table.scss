@@ -1,4 +1,5 @@
 @use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
 
 // Scrolls horizontally on narrow screens instead of squeezing the columns
 .table-wrap {
@@ -11,23 +12,28 @@
 .book-table,
 .data-table {
   width: 100%;
-  min-width: 560px;
+  min-width: 520px;
   border-collapse: collapse;
 
   th,
   td {
-    padding: 14px 24px;
+    padding: 12px 14px;
     border-bottom: 1px solid $color-line-soft;
     text-align: left;
     vertical-align: middle;
+
+    @include from($breakpoint-sm) {
+      padding: 14px 24px;
+    }
   }
 
   thead th {
-    border-bottom-color: $color-line;
-    color: $color-muted;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    border-bottom-color: $color-line-strong;
+    background: $color-surface-subtle;
+    color: $color-ink;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
@@ -55,9 +61,7 @@
     color: $color-muted;
   }
 
-  // Doubled class beats the generic "th, td" alignment above without !important
-  & &__number {
-    text-align: right;
+  &__number {
     font-variant-numeric: tabular-nums;
   }
 }
