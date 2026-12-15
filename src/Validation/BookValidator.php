@@ -86,11 +86,16 @@ final class BookValidator
     }
 
     /**
-     * Converts a raw value to trimmed text; non-scalar values (arrays, objects) become empty.
+     * Converts a raw value to trimmed text with "\n" line breaks (browsers submit "\r\n").
+     * Anything other than a string or number (arrays, booleans from JSON) becomes empty.
      */
     private static function toText(mixed $value): string
     {
-        return is_scalar($value) ? trim((string) $value) : '';
+        if (!is_string($value) && !is_int($value) && !is_float($value)) {
+            return '';
+        }
+
+        return trim(str_replace(["\r\n", "\r"], "\n", (string) $value));
     }
 
     /**

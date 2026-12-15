@@ -39,4 +39,10 @@ final class HelpersTest extends TestCase
         self::assertSame('titulů', czech_plural(5, ...$forms));
         self::assertSame('titulů', czech_plural(22, ...$forms));
     }
+
+    public function testAppendsFileVersionToAssetUrl(): void
+    {
+        self::assertMatchesRegularExpression('#^/favicon\.svg\?v=\d+$#', asset('/favicon.svg'));
+        self::assertSame('/missing.css', asset('/missing.css'));
+    }
 }

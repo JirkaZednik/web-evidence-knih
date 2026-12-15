@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { compareBooks, matchesQuery, normalizeText } from '../../public/assets/js/lib/catalog-utils.js';
+import { compareBooks, czechPlural, matchesQuery, normalizeText } from '../../public/assets/js/lib/catalog-utils.js';
 
 const books = [
   { title: 'Žert', author: 'Milan Kundera', year: 1967, rating: 4.1 },
@@ -61,5 +61,15 @@ describe('compareBooks', () => {
 
   it('falls back to title for an unknown key', () => {
     assert.equal(compareBooks('nonsense'), compareBooks('title'));
+  });
+});
+
+describe('czechPlural', () => {
+  const forms = ['titul', 'tituly', 'titulů'];
+
+  it('picks the Czech plural form', () => {
+    assert.deepEqual([0, 1, 2, 4, 5, 22].map((count) => czechPlural(count, forms)), [
+      'titulů', 'titul', 'tituly', 'tituly', 'titulů', 'titulů',
+    ]);
   });
 });

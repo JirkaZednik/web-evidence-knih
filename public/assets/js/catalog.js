@@ -2,7 +2,7 @@
  * Catalog enhancements: instant search, sorting, grid/table switch and the print button.
  * The page works without JavaScript; the toolbar is revealed only when this script runs.
  */
-import { compareBooks, matchesQuery } from './lib/catalog-utils.js';
+import { compareBooks, czechPlural, matchesQuery } from './lib/catalog-utils.js';
 
 const VIEW_STORAGE_KEY = 'evidence-knih:view';
 
@@ -45,6 +45,7 @@ function initCatalog(catalog, toolbar) {
   const viewButtons = toolbar.querySelectorAll('[data-catalog-view]');
   const emptyMessage = catalog.querySelector('[data-catalog-empty]');
   const printCount = catalog.querySelector('[data-print-count]');
+  const resultCount = catalog.querySelector('[data-catalog-count]');
   const featured = catalog.querySelector('[data-catalog-featured]');
 
   // The grid and the table body hold the same books and are filtered/sorted together
@@ -68,7 +69,8 @@ function initCatalog(catalog, toolbar) {
     if (featured) {
       featured.hidden = searchInput.value.trim() !== '';
     }
-    // The printout lists only the books matching the search
+    // The count and the printout cover only the books matching the search
+    resultCount.textContent = `${visibleCount} ${czechPlural(visibleCount, ['titul', 'tituly', 'titulů'])}`;
     printCount.textContent = String(visibleCount);
   }
 

@@ -9,7 +9,7 @@
   min-height: $control-height;
   padding: 0 18px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: $radius-control;
   font-weight: 500;
   white-space: nowrap;
   transition: background-color $transition, border-color $transition;

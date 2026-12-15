@@ -12,6 +12,8 @@ $color-surface-subtle: #F7F9FF;
 $color-line: #DCE3F5;
 $color-line-soft: #E8EDF9;
 $color-line-strong: #C9D3EC;
+// Borders of form controls need 3:1 contrast with the background (WCAG 1.4.11)
+$color-control-border: #7D87A6;
 $color-accent: #C8412B;
 $color-accent-hover: #A93522;
 $color-accent-text: #B23A26;
@@ -49,8 +51,11 @@ $font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 $container-width: 1200px;
 $container-padding: 24px;
 $radius-sm: 10px;
+$radius-control: 12px;
 $radius-md: 14px;
+$radius-card: 18px;
 $radius-lg: 20px;
+$radius-xl: 24px;
 $radius-pill: 999px;
 $control-height: 44px;
 $field-height: 52px;
@@ -60,7 +65,8 @@ $breakpoint-sm: 600px;
 $breakpoint-md: 900px;
 
 // Effects
-$shadow-cover: 0 18px 30px -18px rgba(15, 34, 87, 0.45);
+$shadow-color: rgba(15, 34, 87, 0.5);
+$shadow-cover: 0 18px 30px -18px $shadow-color;
+$shadow-cover-large: 0 28px 40px -26px $shadow-color;
 $shadow-card: 0 18px 30px -20px rgba(15, 34, 87, 0.35);
-$shadow-focus: 0 0 0 4px rgba(15, 34, 87, 0.08);
 $transition: 0.2s ease;
