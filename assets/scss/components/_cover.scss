@@ -86,25 +86,41 @@
     }
   }
 
+  // Book detail: 110 px next to the heading on mobile, 240 px column on desktop
   &--large {
-    padding: 24px 20px;
-    border-radius: 8px 20px 20px 8px;
-    box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.14), 0 40px 60px -36px rgba(15, 34, 87, 0.55);
+    padding: 12px 10px 10px 16px;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: inset 5px 0 0 rgba(0, 0, 0, 0.14), 0 18px 24px -16px rgba(15, 34, 87, 0.55);
 
     .cover__author {
-      font-size: 12px;
+      font-size: 8px;
     }
 
     .cover__title {
-      font-size: 32px;
-      line-height: 1.02;
+      font-size: 17px;
+      line-height: 1.05;
+
+      &::before {
+        display: none;
+      }
     }
 
     @include from($breakpoint-md) {
-      padding: 34px 30px;
+      padding: 22px 20px 20px 26px;
+      border-radius: 6px 16px 16px 6px;
+      box-shadow: inset 7px 0 0 rgba(0, 0, 0, 0.14), 0 28px 40px -26px rgba(15, 34, 87, 0.55);
+
+      .cover__author {
+        font-size: 11px;
+      }
 
       .cover__title {
-        font-size: 44px;
+        font-size: 32px;
+        line-height: 1.02;
+
+        &::before {
+          display: block;
+        }
       }
     }
   }

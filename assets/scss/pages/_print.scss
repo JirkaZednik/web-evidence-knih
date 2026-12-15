@@ -129,4 +129,12 @@
   .cover--large {
     display: none;
   }
+
+  .detail__layout {
+    display: block;
+
+    > * + * {
+      margin-top: 16pt;
+    }
+  }
 }

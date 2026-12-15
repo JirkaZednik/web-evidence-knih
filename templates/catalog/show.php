@@ -21,7 +21,7 @@ $colors = Cover::colors($book->title);
             <span class="cover__title"><?= e($book->title) ?></span>
         </div>
 
-        <div class="detail__content">
+        <div class="detail__head">
             <p class="eyebrow"><?= $book->year ?></p>
             <h1 class="detail__title"><?= e($book->title) ?></h1>
             <p class="detail__author"><?= e($book->author) ?></p>
@@ -29,30 +29,30 @@ $colors = Cover::colors($book->title);
             <?php if ($book->rating !== null): ?>
                 <?= $this->partial('partials/rating-stars', ['rating' => $book->rating]) ?>
             <?php endif; ?>
-
-            <dl class="facts">
-                <div class="facts__item">
-                    <dt>Rok vydání</dt>
-                    <dd><?= $book->year ?></dd>
-                </div>
-                <div class="facts__item">
-                    <dt>Autor</dt>
-                    <dd><?= e($book->author) ?></dd>
-                </div>
-                <div class="facts__item">
-                    <dt>Hodnocení</dt>
-                    <dd><?= $book->rating !== null ? format_rating($book->rating) . ' / 5' : 'Bez hodnocení' ?></dd>
-                </div>
-            </dl>
-
-            <section class="detail__annotation">
-                <h2>Anotace</h2>
-                <?php if ($book->annotation !== null && $book->annotation !== ''): ?>
-                    <p><?= nl2br(e($book->annotation)) ?></p>
-                <?php else: ?>
-                    <p class="muted">Anotace zatím není k dispozici.</p>
-                <?php endif; ?>
-            </section>
         </div>
+
+        <dl class="facts">
+            <div class="facts__item">
+                <dt>Rok vydání</dt>
+                <dd><?= $book->year ?></dd>
+            </div>
+            <div class="facts__item">
+                <dt>Autor</dt>
+                <dd><?= e($book->author) ?></dd>
+            </div>
+            <div class="facts__item">
+                <dt>Hodnocení</dt>
+                <dd><?= $book->rating !== null ? format_rating($book->rating) . ' / 5' : 'Bez hodnocení' ?></dd>
+            </div>
+        </dl>
+
+        <section class="detail__annotation">
+            <h2>Anotace</h2>
+            <?php if ($book->annotation !== null && $book->annotation !== ''): ?>
+                <p><?= nl2br(e($book->annotation)) ?></p>
+            <?php else: ?>
+                <p class="muted">Anotace zatím není k dispozici.</p>
+            <?php endif; ?>
+        </section>
     </article>
 </main>
