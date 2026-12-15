@@ -42,20 +42,16 @@
     }
   }
 
+  // Logged-in user and logout, right under the brand like a panel header
   &__user {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 0 12px;
+    padding: 0 12px 12px;
+    border-bottom: 1px solid $color-line;
     color: $color-muted;
     font-size: 14px;
-
-    @include from($breakpoint-md) {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid $color-line;
-    }
 
     strong {
       color: $color-ink;

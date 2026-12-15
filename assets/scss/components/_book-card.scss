@@ -3,8 +3,6 @@
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 36px 20px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -15,12 +13,45 @@
   }
 }
 
+// Mobile: a list row with a small thumbnail; from $breakpoint-sm a card with the full cover
 .book-card {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  gap: 16px;
   height: 100%;
-  border-radius: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid $color-line;
+  border-radius: 0;
+
+  @include from($breakpoint-sm) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding-block: 0;
+    border-bottom: 0;
+    border-radius: 12px;
+  }
+
+  // Thumbnail too small for text: only the colored cover with its spine
+  .cover {
+    flex: 0 0 56px;
+    padding: 0;
+    border-radius: 3px 8px 8px 3px;
+
+    @include from($breakpoint-sm) {
+      flex: none;
+      padding: 16px 14px;
+      border-radius: 4px 12px 12px 4px;
+    }
+  }
+
+  .cover > * {
+    display: none;
+
+    @include from($breakpoint-sm) {
+      display: block;
+    }
+  }
 
   &:hover .cover {
     transform: translateY(-4px);
@@ -33,24 +64,41 @@
     gap: 5px;
   }
 
+  &__body {
+    min-width: 0;
+  }
+
   &__title {
     font-family: $font-display;
-    font-size: 21px;
+    font-size: 18px;
     font-weight: 600;
     line-height: 1.2;
+
+    @include from($breakpoint-sm) {
+      font-size: 21px;
+    }
   }
 
   &__author {
     color: $color-muted;
-    font-size: 16px;
+    font-size: 15px;
+
+    @include from($breakpoint-sm) {
+      font-size: 16px;
+    }
   }
 
   &__meta {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 8px;
-    font-size: 15px;
+    margin-top: 4px;
+    font-size: 14px;
+
+    @include from($breakpoint-sm) {
+      margin-top: 8px;
+      font-size: 15px;
+    }
   }
 }
 

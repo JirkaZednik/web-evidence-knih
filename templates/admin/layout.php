@@ -29,6 +29,14 @@ $navItems = [
             <span class="brand__name">Administrace</span>
         </a>
 
+        <div class="admin__user">
+            <span>Přihlášen: <strong><?= e($auth->username()) ?></strong></span>
+            <form method="post" action="/admin/odhlaseni">
+                <input type="hidden" name="<?= App\Security\Csrf::FIELD ?>" value="<?= e($csrf->token()) ?>">
+                <button class="link-button" type="submit">Odhlásit</button>
+            </form>
+        </div>
+
         <nav class="admin-nav" aria-label="Administrace">
             <?php foreach ($navItems as $href => [$label, $icon]): ?>
                 <a class="admin-nav__link" href="<?= $href ?>"<?= $href === $activeNav ? ' aria-current="page"' : '' ?>>
@@ -38,13 +46,6 @@ $navItems = [
             <?php endforeach; ?>
         </nav>
 
-        <div class="admin__user">
-            <span>Přihlášen: <strong><?= e($auth->username()) ?></strong></span>
-            <form method="post" action="/admin/odhlaseni">
-                <input type="hidden" name="<?= App\Security\Csrf::FIELD ?>" value="<?= e($csrf->token()) ?>">
-                <button class="link-button" type="submit">Odhlásit</button>
-            </form>
-        </div>
     </aside>
 
     <main class="admin__main">

@@ -55,9 +55,7 @@
     color: $color-muted;
   }
 
-  // Doubled class beats the generic "th, td" alignment above without !important
-  & &__number {
-    text-align: right;
+  &__number {
     font-variant-numeric: tabular-nums;
   }
 }
