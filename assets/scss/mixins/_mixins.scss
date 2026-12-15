@@ -30,3 +30,13 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+// Hidden visually but still read by screen readers
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -27,6 +27,14 @@
 
 .search {
   flex: 1 1 320px;
+  min-width: 0;
+
+  // The selected option says enough on phones, the label stays for screen readers
+  &__label {
+    @include until($breakpoint-sm) {
+      @include visually-hidden;
+    }
+  }
 
   &__input {
     flex: 1;
@@ -46,7 +54,22 @@
 .select {
   font-size: 14px;
 
+  // On phones the sort fills the row next to the view switch
+  @include until($breakpoint-sm) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  // The selected option says enough on phones, the label stays for screen readers
+  &__label {
+    @include until($breakpoint-sm) {
+      @include visually-hidden;
+    }
+  }
+
   &__input {
+    flex: 1;
+    min-width: 0;
     border: 0;
     outline: none;
     background: transparent;
