@@ -3,103 +3,142 @@
 
 .book-grid {
   display: grid;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 
   @include from($breakpoint-sm) {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 44px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @include from($breakpoint-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-// Mobile: a list row with a small thumbnail; from $breakpoint-sm a card with the full cover
+// The whole card is one link to the book detail
 .book-card {
+  position: relative;
   display: flex;
-  align-items: center;
   gap: 16px;
   height: 100%;
-  padding-block: 12px;
-  border-bottom: 1px solid $color-line;
-  border-radius: 0;
+  padding: 16px;
+  border: 1px solid $color-line;
+  border-radius: 18px;
+  background: $color-surface;
+  transition: border-color $transition, box-shadow $transition, transform $transition;
+  @include focus-ring;
 
   @include from($breakpoint-sm) {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-    padding-block: 0;
-    border-bottom: 0;
-    border-radius: 12px;
+    gap: 20px;
+    padding: 20px;
   }
 
-  // Thumbnail too small for text: only the colored cover with its spine
+  &:hover {
+    border-color: $color-line-strong;
+    box-shadow: $shadow-card;
+    transform: translateY(-3px);
+  }
+
   .cover {
-    flex: 0 0 56px;
-    padding: 0;
-    border-radius: 3px 8px 8px 3px;
+    flex: 0 0 72px;
+    align-self: flex-start;
 
     @include from($breakpoint-sm) {
-      flex: none;
-      padding: 16px 14px;
-      border-radius: 4px 12px 12px 4px;
+      flex-basis: 96px;
     }
-  }
-
-  .cover > * {
-    display: none;
-
-    @include from($breakpoint-sm) {
-      display: block;
-    }
-  }
-
-  &:hover .cover {
-    transform: translateY(-4px);
-    box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.12), $shadow-cover;
   }
 
   &__body {
     display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: 5px;
-  }
-
-  &__body {
+    align-items: flex-start;
+    gap: 6px;
     min-width: 0;
   }
 
   &__title {
+    padding-right: 24px;
     font-family: $font-display;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 1.2;
-
-    @include from($breakpoint-sm) {
-      font-size: 21px;
-    }
+    transition: color $transition;
   }
 
   &__author {
     color: $color-muted;
-    font-size: 15px;
+    font-size: 14px;
+  }
 
-    @include from($breakpoint-sm) {
-      font-size: 16px;
-    }
+  &__annotation {
+    display: -webkit-box;
+    overflow: hidden;
+    color: $color-ink-soft;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 
   &__meta {
     display: flex;
+    align-self: stretch;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    margin-top: 4px;
+    margin-top: auto;
+    padding-top: 10px;
     font-size: 14px;
-
-    @include from($breakpoint-sm) {
-      margin-top: 8px;
-      font-size: 15px;
-    }
   }
+
+  &__rating {
+    font-weight: 600;
+  }
+
+  &__stars {
+    color: $color-star;
+    letter-spacing: 1px;
+  }
+
+  // Arrow appears on hover as a hint that the card opens the detail
+  &__arrow {
+    position: absolute;
+    top: 22px;
+    right: 20px;
+    color: $color-accent-text;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity $transition, transform $transition;
+  }
+
+  &:hover &__title {
+    color: $color-accent-text;
+  }
+
+  &:hover &__arrow,
+  &:focus-visible &__arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Position badge in the "top rated" section
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-pill;
+  background: $color-navy;
+  color: $color-on-navy;
+  font-family: $font-display;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .chip {
@@ -108,19 +147,4 @@
   background: $color-chip-bg;
   color: $color-chip-text;
   font-weight: 500;
-}
-
-// Star + number used on cards
-.rating-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 500;
-
-  &::before {
-    content: "★";
-    color: $color-star;
-    font-size: 17px;
-    line-height: 1;
-  }
 }
