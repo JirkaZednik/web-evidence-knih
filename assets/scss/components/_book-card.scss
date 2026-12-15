@@ -18,7 +18,7 @@
   }
 }
 
-// The whole card is one link to the book detail
+// The card is clickable as a whole through the stretched title link (see &__link)
 .book-card {
   position: relative;
   display: flex;
@@ -26,10 +26,9 @@
   height: 100%;
   padding: 16px;
   border: 1px solid $color-line;
-  border-radius: 18px;
+  border-radius: $radius-card;
   background: $color-surface;
   transition: border-color $transition, box-shadow $transition, transform $transition;
-  @include focus-ring;
 
   @include from($breakpoint-sm) {
     gap: 20px;
@@ -60,12 +59,33 @@
     min-width: 0;
   }
 
+  // Focus ring around the whole card when its link is focused from the keyboard
+  &:has(.book-card__link:focus-visible) {
+    outline: 3px solid $color-navy;
+    outline-offset: 2px;
+  }
+
+  &__link {
+    // The whole card shows the focus ring instead (see &:has above)
+    &:focus-visible {
+      outline: none;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+  }
+
   &__title {
     padding-right: 24px;
     font-family: $font-display;
     font-size: 20px;
     font-weight: 600;
     line-height: 1.2;
+    letter-spacing: 0;
     transition: color $transition;
   }
 
@@ -122,7 +142,7 @@
   }
 
   &:hover &__arrow,
-  &:focus-visible &__arrow {
+  &:focus-within &__arrow {
     opacity: 1;
     transform: none;
   }

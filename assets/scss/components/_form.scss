@@ -31,16 +31,16 @@
     width: 100%;
     min-height: 50px;
     padding: 12px 16px;
-    border: 1px solid $color-line-strong;
-    border-radius: 12px;
+    border: 1px solid $color-control-border;
+    border-radius: $radius-control;
     background: $color-surface;
     font-size: 16px;
-    transition: border-color $transition, box-shadow $transition;
+    transition: border-color $transition;
 
     &:focus {
-      outline: none;
-      border-color: $color-ink;
-      box-shadow: $shadow-focus;
+      outline: 3px solid $color-navy;
+      outline-offset: 1px;
+      border-color: $color-navy;
     }
 
     &[aria-invalid="true"] {
@@ -129,7 +129,7 @@
     &--none {
       margin-left: 8px;
       padding: 0 14px;
-      border: 1px solid $color-line-strong;
+      border: 1px solid $color-control-border;
       color: $color-muted;
       font-size: 14px;
 
@@ -142,7 +142,7 @@
   }
 
   &__star {
-    fill: $color-line;
+    fill: $color-control-border;
     transition: fill $transition, transform $transition;
   }
 

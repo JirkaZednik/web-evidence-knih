@@ -53,6 +53,27 @@ final class BookValidatorTest extends TestCase
         self::assertSame('Karel Čapek', $result->book->author);
     }
 
+    public function testNormalizesLineBreaksSoBrowserAndServerCountTheSame(): void
+    {
+        // Browsers submit textarea line breaks as \r\n but count them as one character
+        $annotation = str_repeat('a', 999) . "\r\n" . str_repeat('b', 1000);
+
+        $result = $this->validator->validate(self::validInput(['annotation' => $annotation]));
+
+        self::assertTrue($result->isValid());
+        self::assertSame(str_repeat('a', 999) . "\n" . str_repeat('b', 1000), $result->book->annotation);
+    }
+
+    public function testTreatsBooleanValuesAsMissing(): void
+    {
+        // JSON true must not turn into the text "1"
+        self::assertSame(
+            ['title' => 'Zadejte název knihy.'],
+            $this->validator->validate(self::validInput(['title' => true]))->errors,
+        );
+        self::assertNull($this->validator->validate(self::validInput(['rating' => true]))->book->rating);
+    }
+
     public function testOptionalFieldsMayBeEmpty(): void
     {
         $result = $this->validator->validate(self::validInput(['rating' => '', 'annotation' => '   ']));

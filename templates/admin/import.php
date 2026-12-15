@@ -92,4 +92,4 @@ use App\Security\Csrf;
     </form>
 </div>
 
-<script type="module" src="/assets/js/import.js"></script>
+<script type="module" src="<?= asset('/assets/js/import.js') ?>"></script>

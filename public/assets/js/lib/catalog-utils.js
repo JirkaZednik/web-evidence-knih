@@ -47,3 +47,17 @@ const comparators = {
 export function compareBooks(sortKey) {
   return comparators[sortKey] ?? comparators.title;
 }
+
+/**
+ * Czech plural form: 1 titul, 2–4 tituly, 0 and 5+ titulů (same rule as czech_plural() in PHP).
+ * @param {number} count
+ * @param {[string, string, string]} forms
+ * @returns {string}
+ */
+export function czechPlural(count, [one, few, many]) {
+  if (count === 1) {
+    return one;
+  }
+
+  return count >= 2 && count <= 4 ? few : many;
+}

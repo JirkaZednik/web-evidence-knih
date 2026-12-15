@@ -2,6 +2,7 @@
 
 use App\Security\Csrf;
 use App\Validation\BookValidator;
+use App\View\Cover;
 
 /**
  * Form for adding a book. Errors come from the server-side BookValidator.
@@ -13,6 +14,7 @@ use App\Validation\BookValidator;
  * @var int                   $maxYear
  * @var App\Security\Csrf     $csrf
  */
+$previewColors = Cover::colors($values['title']);
 $fieldLabels = ['title' => 'Název knihy', 'author' => 'Autor', 'year' => 'Rok vydání', 'rating' => 'Hodnocení', 'annotation' => 'Anotace'];
 
 // Accessibility attributes linking an invalid field to its error message
@@ -75,18 +77,18 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
         </div>
     </div>
 
-    <fieldset class="field rating-input" id="rating"<?= $errorAttributes('rating') ?>>
+    <fieldset class="field rating-input" id="rating">
         <legend class="field__label">Hodnocení</legend>
         <div class="rating-input__options">
             <?php for ($stars = 1; $stars <= BookValidator::MAX_RATING; $stars++): ?>
                 <label class="rating-input__option">
-                    <input class="visually-hidden" type="radio" name="rating" value="<?= $stars ?>"<?= $values['rating'] === (string) $stars ? ' checked' : '' ?>>
+                    <input class="visually-hidden" type="radio" name="rating" value="<?= $stars ?>"<?= $values['rating'] === (string) $stars ? ' checked' : '' ?><?= $errorAttributes('rating') ?>>
                     <svg class="rating-input__star" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
                     <span class="visually-hidden"><?= $stars ?> z 5</span>
                 </label>
             <?php endfor; ?>
             <label class="rating-input__option rating-input__option--none">
-                <input class="visually-hidden" type="radio" name="rating" value=""<?= $values['rating'] === '' ? ' checked' : '' ?>>
+                <input class="visually-hidden" type="radio" name="rating" value=""<?= $values['rating'] === '' ? ' checked' : '' ?><?= $errorAttributes('rating') ?>>
                 <span>Bez hodnocení</span>
             </label>
         </div>
@@ -109,7 +111,7 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
 <!-- Live preview of the catalog card, updated by admin-form.js -->
 <aside class="book-preview" data-book-preview aria-hidden="true">
     <p class="book-preview__label">Náhled v katalogu</p>
-    <div class="cover cover--preview" style="--cover-bg: #C8412B; --cover-text: #FFF4EC">
+    <div class="cover" style="--cover-bg: <?= $previewColors['background'] ?>; --cover-text: <?= $previewColors['text'] ?>">
         <span class="cover__author" data-preview-author data-placeholder="Autor"><?= e($values['author']) ?: 'Autor' ?></span>
         <span class="cover__title" data-preview-title data-placeholder="Název knihy"><?= e($values['title']) ?: 'Název knihy' ?></span>
     </div>
@@ -117,4 +119,4 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
 </aside>
 </div>
 
-<script type="module" src="/assets/js/admin-form.js"></script>
+<script type="module" src="<?= asset('/assets/js/admin-form.js') ?>"></script>

@@ -12,7 +12,7 @@
 <!doctype html>
 <html lang="cs">
 <head>
-    <?= $this->partial('partials/head', ['title' => $title]) ?>
+    <?= $this->partial('partials/head', ['title' => $title, 'noindex' => true]) ?>
 </head>
 <body class="auth-page">
     <aside class="auth-page__aside">

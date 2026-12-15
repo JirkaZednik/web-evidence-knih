@@ -18,7 +18,7 @@ $navItems = [
 <!doctype html>
 <html lang="cs">
 <head>
-    <?= $this->partial('partials/head', ['title' => $title]) ?>
+    <?= $this->partial('partials/head', ['title' => $title, 'noindex' => true]) ?>
 </head>
 <body class="admin">
     <aside class="admin__sidebar">

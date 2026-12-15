@@ -92,13 +92,13 @@
 .featured {
   margin-bottom: 36px;
   padding: 18px 0 18px 16px;
-  border-radius: 20px;
+  border-radius: $radius-lg;
   background: $color-chip-bg;
 
   @include from($breakpoint-sm) {
     margin-bottom: 56px;
     padding: 28px;
-    border-radius: 24px;
+    border-radius: $radius-xl;
   }
 
   &__heading {

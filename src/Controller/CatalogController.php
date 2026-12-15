@@ -28,7 +28,7 @@ final class CatalogController
             'title' => 'Katalog',
             'books' => $books,
             'topRated' => self::topRated($books),
-            'printable' => true,
+            'printable' => $books !== [],
         ]);
     }
 
@@ -38,6 +38,7 @@ final class CatalogController
 
         return $this->view->render('catalog/show', [
             'title' => $book->title,
+            'description' => mb_strimwidth($book->annotation ?? "{$book->title} – {$book->author}, {$book->year}", 0, 160, '…'),
             'book' => $book,
         ]);
     }

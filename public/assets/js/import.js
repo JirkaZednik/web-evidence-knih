@@ -7,9 +7,16 @@ const formatSize = (bytes) => (bytes < 1024
   ? `${bytes} B`
   : `${(bytes / 1024).toLocaleString('cs', { maximumFractionDigits: 0 })} kB`);
 
-function fileError(file, maxBytes) {
+function fileError(files, maxBytes) {
+  const file = files[0];
+
   if (!file) {
     return 'Vyberte soubor, který chcete nahrát.';
+  }
+
+  // Dropping can put several files into the input; the server would take a different one
+  if (files.length > 1) {
+    return 'Nahrajte jen jeden soubor.';
   }
 
   if (!file.name.toLowerCase().endsWith('.json')) {
@@ -32,7 +39,7 @@ function initDropzone(form) {
   // Shows the chosen file and its problem; returns false when it cannot be uploaded
   const showFile = () => {
     const file = input.files[0];
-    const message = fileError(file, maxBytes);
+    const message = fileError(input.files, maxBytes);
 
     fileLabel.hidden = !file;
     fileLabel.textContent = file ? `${file.name} · ${formatSize(file.size)}` : '';

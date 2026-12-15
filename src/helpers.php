@@ -31,3 +31,14 @@ function czech_plural(int $count, string $one, string $few, string $many): strin
         default => $many,
     };
 }
+
+/**
+ * URL of a file in public/ with its modification time appended, so browsers
+ * download a new version after every change instead of using a stale cached one.
+ */
+function asset(string $path): string
+{
+    $file = dirname(__DIR__) . '/public' . $path;
+
+    return is_file($file) ? $path . '?v=' . filemtime($file) : $path;
+}

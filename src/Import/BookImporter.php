@@ -35,6 +35,8 @@ final class BookImporter
             $added = 0;
             $skipped = [];
             $invalid = [];
+            // Books added by this import; the catalog compares case-insensitively, so do we
+            $addedKeys = [];
 
             foreach ($records as $index => $record) {
                 $position = $index + 1;
@@ -48,9 +50,18 @@ final class BookImporter
 
                 if (!$result->isValid()) {
                     $invalid[] = new ImportIssue($position, $result->values['title'], implode(' ', $result->errors));
-                } elseif ($this->store->add($result->book) === null) {
-                    $skipped[] = new ImportIssue($position, $result->book->title, 'Kniha už v katalogu je.');
+                    continue;
+                }
+
+                $book = $result->book;
+                $key = mb_strtolower("{$book->title}|{$book->author}|{$book->year}");
+
+                if (isset($addedKeys[$key])) {
+                    $skipped[] = new ImportIssue($position, $book->title, 'Záznam je v souboru vícekrát.');
+                } elseif ($this->store->add($book) === null) {
+                    $skipped[] = new ImportIssue($position, $book->title, 'Kniha už v katalogu je.');
                 } else {
+                    $addedKeys[$key] = true;
                     $added++;
                 }
             }

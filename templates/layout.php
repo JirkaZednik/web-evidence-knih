@@ -2,15 +2,16 @@
 /**
  * Public page layout.
  *
- * @var string    $title     Page title
- * @var string    $content   Rendered page HTML
- * @var bool|null $printable Shows the "print list" button (catalog only)
+ * @var string      $title       Page title
+ * @var string|null $description Meta description (falls back to a generic one)
+ * @var string      $content     Rendered page HTML
+ * @var bool|null   $printable   Shows the "print list" button (catalog only)
  */
 ?>
 <!doctype html>
 <html lang="cs">
 <head>
-    <?= $this->partial('partials/head', ['title' => $title]) ?>
+    <?= $this->partial('partials/head', ['title' => $title, 'description' => $description ?? null]) ?>
 </head>
 <body class="site">
     <header class="site-header">

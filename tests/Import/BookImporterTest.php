@@ -65,12 +65,14 @@ final class BookImporterTest extends TestCase
 
     public function testSkipsDuplicatesWithinTheSameFile(): void
     {
-        $book = ['title' => 'Krakatit', 'author' => 'Karel Čapek', 'year' => 1924];
-
-        $result = $this->importer->import(self::json([$book, $book]));
+        $result = $this->importer->import(self::json([
+            ['title' => 'Krakatit', 'author' => 'Karel Čapek', 'year' => 1924],
+            ['title' => 'KRAKATIT', 'author' => 'karel čapek', 'year' => 1924],
+        ]));
 
         self::assertSame(1, $result->added);
         self::assertSame(2, $result->skipped[0]->position);
+        self::assertSame('Záznam je v souboru vícekrát.', $result->skipped[0]->reason);
     }
 
     public function testReportsInvalidRecordsAndImportsTheRest(): void
