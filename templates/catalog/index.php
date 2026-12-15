@@ -27,7 +27,7 @@
                         <input class="search__input" type="search" placeholder="Hledat podle názvu nebo autora…" data-catalog-search>
                     </label>
                     <label class="select">
-                        Řadit
+                        <span class="select__label">Řadit</span>
                         <select class="select__input" data-catalog-sort>
                             <option value="title">Název A–Z</option>
                             <option value="author">Autor A–Z</option>
