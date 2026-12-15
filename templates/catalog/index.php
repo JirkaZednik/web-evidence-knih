@@ -56,7 +56,10 @@
     <?php else: ?>
         <?php if ($topRated !== []): ?>
             <section class="featured" aria-labelledby="featured-title" data-catalog-featured>
-                <h2 class="section-title" id="featured-title">Nejlépe hodnocené</h2>
+                <div class="featured__heading">
+                    <h2 class="section-title" id="featured-title">Nejlépe hodnocené</h2>
+                    <span class="featured__hint" aria-hidden="true">posuňte →</span>
+                </div>
                 <ol class="featured__list">
                     <?php foreach ($topRated as $index => $book): ?>
                         <li><?= $this->partial('partials/book-card', ['book' => $book, 'rank' => $index + 1]) ?></li>

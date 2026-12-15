@@ -3,7 +3,7 @@
 
 .book-grid {
   display: grid;
-  gap: 16px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -43,7 +43,7 @@
   }
 
   .cover {
-    flex: 0 0 72px;
+    flex: 0 0 64px;
     align-self: flex-start;
 
     @include from($breakpoint-sm) {
@@ -86,6 +86,7 @@
 
   &__meta {
     display: flex;
+    flex-wrap: wrap;
     align-self: stretch;
     align-items: center;
     justify-content: space-between;
@@ -97,6 +98,7 @@
 
   &__rating {
     font-weight: 600;
+    white-space: nowrap;
   }
 
   &__stars {
@@ -123,6 +125,43 @@
   &:focus-visible &__arrow {
     opacity: 1;
     transform: none;
+  }
+}
+
+// Mobile list: compact rows without the annotation; the "top rated" cards keep it
+@include until($breakpoint-sm) {
+  .book-grid .book-card {
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: $radius-md;
+
+    .cover {
+      flex-basis: 52px;
+      align-self: center;
+    }
+
+    .book-card__title {
+      padding-right: 0;
+      font-size: 17px;
+    }
+
+    .book-card__annotation {
+      display: none;
+    }
+
+    .book-card__meta {
+      padding-top: 4px;
+      font-size: 13px;
+    }
+
+    // Without hover the chevron is always visible as the "opens detail" hint
+    .book-card__arrow {
+      position: static;
+      color: $color-placeholder;
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 

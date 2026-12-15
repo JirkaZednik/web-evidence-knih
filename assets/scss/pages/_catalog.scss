@@ -65,8 +65,12 @@
 }
 
 .section-title {
-  font-size: 28px;
+  font-size: 22px;
   letter-spacing: -0.01em;
+
+  @include from($breakpoint-sm) {
+    font-size: 28px;
+  }
 }
 
 .section-heading {
@@ -74,24 +78,51 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 24px;
-  padding-bottom: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
   border-bottom: 1px solid $color-line;
+
+  @include from($breakpoint-sm) {
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+  }
 }
 
-// "Top rated" on a tinted panel; on mobile the cards scroll sideways
+// "Top rated" on a tinted panel; on narrow screens the cards scroll sideways to the edge
 .featured {
-  margin-bottom: 56px;
-  padding: 20px;
-  border-radius: 24px;
+  margin-bottom: 36px;
+  padding: 18px 0 18px 16px;
+  border-radius: 20px;
   background: $color-chip-bg;
 
   @include from($breakpoint-sm) {
+    margin-bottom: 56px;
     padding: 28px;
+    border-radius: 24px;
   }
 
-  .section-title {
-    margin-bottom: 20px;
+  &__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-right: 16px;
+
+    @include from($breakpoint-sm) {
+      margin-bottom: 20px;
+      padding-right: 0;
+    }
+  }
+
+  // Shown only while the cards scroll
+  &__hint {
+    color: $color-muted;
+    font-size: 13px;
+
+    @include from($breakpoint-md) {
+      display: none;
+    }
   }
 
   &__list {
@@ -100,10 +131,14 @@
     grid-auto-flow: column;
     gap: 16px;
     margin: 0;
-    padding: 0;
+    padding: 0 16px 0 0;
     list-style: none;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+
+    @include from($breakpoint-sm) {
+      padding-right: 0;
+    }
 
     > li {
       scroll-snap-align: start;
