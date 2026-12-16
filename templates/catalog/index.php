@@ -77,7 +77,7 @@
             <ul class="book-grid">
                 <?php foreach ($books as $book): ?>
                     <li data-book data-title="<?= e($book->title) ?>" data-author="<?= e($book->author) ?>" data-year="<?= $book->year ?>" data-rating="<?= $book->rating ?? 0 ?>">
-                        <?= $this->partial('partials/book-card', ['book' => $book]) ?>
+                        <?= $this->partial('partials/book-card-compact', ['book' => $book]) ?>
                     </li>
                 <?php endforeach; ?>
             </ul>

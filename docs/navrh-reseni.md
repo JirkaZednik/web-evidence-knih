@@ -116,8 +116,8 @@ docker/            Apache vhost, php.ini
 - **Katalog:** výchozí řazení je podle názvu (v SQL, české řazení). Hledání, změna řazení a
   přepnutí karty/tabulka probíhají okamžitě v prohlížeči. Stránka funguje i bez JavaScriptu.
   Zvolené zobrazení se pamatuje v `localStorage`.
-  - Tabulka (a tisk) obsahuje přesně údaje ze zadání: název, autor, rok vydání.
-  - Karty navíc ukazují úryvek anotace a hodnocení jako náhled; celá anotace je v detailu.
+  - Karty, tabulka i tisk obsahují přesně údaje ze zadání: název, autor, rok vydání.
+  - Výběr „Nejlépe hodnocené“ navíc ukazuje úryvek anotace a hodnocení; vše je v detailu.
   - Sekce „Nejlépe hodnocené“ (3 knihy) se vybírá z už načteného seznamu; při hledání,
     v tabulce a v tisku je skrytá, u malého katalogu (do 6 knih) se nezobrazuje.
 - **Detail:** obálka, název, autor, hodnocení, údaje a celá anotace. Na mobilu je malá obálka
