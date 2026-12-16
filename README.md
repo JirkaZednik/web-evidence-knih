@@ -24,7 +24,7 @@ Port, přístup k databázi a přihlašovací údaje lze změnit v souboru `.env
 ## Funkce
 
 **Veřejná část**
-- výpis knih (název, autor, rok vydání) jako karty nebo tabulka; tabulka a tisk obsahují přesně údaje ze zadání, karty navíc ukazují náhled anotace a hodnocení (celá anotace je v detailu)
+- výpis knih (název, autor, rok vydání) jako karty nebo tabulka, nad ním výběr „Nejlépe hodnocené“
 - vyhledávání podle názvu a autora, řazení
 - detail knihy s anotací a hodnocením
 - tisk seznamu (tiskne aktuálně vyhledané knihy)

@@ -3,11 +3,11 @@
 use App\View\Cover;
 
 /**
- * Book card used in the catalog grid and in the "top rated" section. Only the title is a link
- * (so screen readers announce just the title); CSS stretches it over the whole card.
+ * Book card in the "top rated" section, with the annotation and the rating. Only the title
+ * is a link (so screen readers announce just the title); CSS stretches it over the whole card.
  *
  * @var App\Model\Book $book
- * @var int|null       $rank Position in the "top rated" section
+ * @var int            $rank Position in the section
  */
 $colors = Cover::colors($book->title);
 $stars = $book->rating !== null ? (int) round($book->rating) : 0;
@@ -17,9 +17,7 @@ $stars = $book->rating !== null ? (int) round($book->rating) : 0;
         <span class="cover__title"><?= e($book->title) ?></span>
     </span>
     <div class="book-card__body">
-        <?php if (isset($rank)): ?>
-            <span class="rank"><span class="visually-hidden">Pořadí </span><?= $rank ?></span>
-        <?php endif; ?>
+        <span class="rank"><span class="visually-hidden">Pořadí </span><?= $rank ?></span>
         <h3 class="book-card__title">
             <a class="book-card__link" href="/kniha/<?= $book->id ?>"><?= e($book->title) ?></a>
         </h3>
