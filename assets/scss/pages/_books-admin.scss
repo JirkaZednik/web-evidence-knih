@@ -1,0 +1,45 @@
+@use "../variables/global-variables" as *;
+@use "../mixins/mixins" as *;
+
+// Page heading with the main action on the right; stacked and centered on narrow screens
+.page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+  text-align: center;
+
+  @include from($breakpoint-md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .muted {
+    margin: 0;
+  }
+}
+
+.books-admin {
+  min-width: 720px;
+
+  &__star {
+    color: $color-star;
+  }
+
+  // Doubled class to win over the generic left alignment of table cells
+  & &__actions {
+    text-align: right;
+    white-space: nowrap;
+
+    form {
+      display: inline;
+    }
+
+    .button + form {
+      margin-left: 6px;
+    }
+  }
+}

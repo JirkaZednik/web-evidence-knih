@@ -46,6 +46,24 @@
     }
   }
 
+  // Low-key destructive action: red text, light red background on hover
+  &--danger {
+    background: transparent;
+    color: $color-accent-text;
+
+    &:hover {
+      background: $color-error-bg;
+      color: $color-error-text;
+    }
+  }
+
+  // Compact button for table rows, still a 44 px touch target
+  &--small {
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+
   &--block {
     width: 100%;
   }

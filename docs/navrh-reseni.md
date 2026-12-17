@@ -11,13 +11,14 @@ Dokument vznikl před vývojem jako návrh a je aktualizovaný podle hotové apl
 - **Veřejná část:** výpis knih (název, autor, rok vydání), detail knihy (anotace, hodnocení)
   a tisk seznamu.
 - **Administrace:** přihlášení, formulář pro přidání knihy s validací a import z `books.json`.
+  Navíc (doplněno po zpětné vazbě) správa knih: seznam s úpravou a mazáním.
 - **Spuštění:** `docker compose up --build` a aplikace běží na `http://localhost:8080`,
   bez ruční práce s databází.
 - **Historie:** commity po jednotlivých krocích, každý krok ve vlastní větvi s pull requestem.
 
 ## Co do zadání nepatří (záměrně)
 
-- Úprava a mazání knih, správa více uživatelů, registrace.
+- Správa více uživatelů, registrace.
 - Stránkování a serverové vyhledávání (katalog má desítky položek, filtruje se v prohlížeči).
 - Nahrávání obrázků obálek; obálky se generují typograficky.
 - PHP framework; pro tento rozsah by byl zbytečně velký.
@@ -108,7 +109,10 @@ docker/            Apache vhost, php.ini
 | `GET /kniha/{id}` | detail knihy; neexistující id → 404 |
 | `GET/POST /admin/prihlaseni` | přihlášení |
 | `POST /admin/odhlaseni` | odhlášení |
-| `GET/POST /admin/kniha/nova` | formulář pro přidání knihy (výchozí stránka administrace) |
+| `GET /admin/knihy` | správa knih: seznam s akcemi Upravit a Smazat (výchozí stránka administrace) |
+| `GET/POST /admin/kniha/nova` | formulář pro přidání knihy |
+| `GET/POST /admin/kniha/{id}/upravit` | stejný formulář pro úpravu knihy |
+| `POST /admin/kniha/{id}/smazat` | smazání knihy (s potvrzením v prohlížeči) |
 | `GET /admin/import` | stránka importu s výsledkem posledního importu |
 | `POST /admin/import/pripraveny` | import připraveného `data/books.json` |
 | `POST /admin/import/soubor` | import nahraného souboru |
@@ -131,6 +135,10 @@ docker/            Apache vhost, php.ini
   Při chybě se formulář vrátí s vyplněnými hodnotami. Po úspěchu následuje přesměrování
   (Post/Redirect/Get) se zprávou. Hodnocení se zadává hvězdičkami 1–5 a vedle anotace je
   počítadlo znaků. Náhled obálky se mění podle vyplněných údajů.
+- **Správa knih:** tabulka všech knih (stejné styly jako veřejná tabulka) s akcemi Upravit
+  a Smazat. Úprava používá stejný formulář i validátor jako přidání; když by úprava vytvořila
+  duplicitu, formulář ukáže chybu. Desetinné hodnocení z importu (např. 4,6) zůstane zachované
+  jako volba „Ponechat 4,6“. Mazání je POST s CSRF tokenem a potvrzením.
 - **Import:** celý běží v jedné transakci. Každý záznam projde validátorem a duplicity se
   přeskočí. Výsledek ukazuje počty (přidáno / přeskočeno / neplatné) a tabulku problémových
   záznamů s důvodem. Nahraný soubor se kontroluje: přípona `.json`, max. 2 MB a platný JSON
@@ -175,3 +183,6 @@ Každý krok je vlastní větev s pull requestem do `main`:
 11. `docs/readme` (#11): README
 12. `feat/ui-tweaks` (#12): karty a „Nejlépe hodnocené“, mobilní seznam, kompaktní detail
 13. `fix/review` (#13): opravy po review (přístupnost, SEO, výkon, validace, dokumentace)
+14. `feat/mobile-controls` (#14): řazení a přepínač zobrazení na mobilu v jednom řádku
+15. `feat/minimal-cards` (#15): karty výpisu jen s názvem, autorem a rokem
+16. `feat/book-management` (#16): správa knih – úprava a mazání
