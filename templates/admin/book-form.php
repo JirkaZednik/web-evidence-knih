@@ -5,8 +5,10 @@ use App\Validation\BookValidator;
 use App\View\Cover;
 
 /**
- * Form for adding a book. Errors come from the server-side BookValidator.
+ * Form for adding a new book, or editing an existing one when $book is set.
+ * Errors come from the server-side BookValidator.
  *
+ * @var App\Model\Book|null   $book        The edited book
  * @var array<string, string> $values
  * @var array<string, string> $errors      Field name (or "form") => message
  * @var string|null           $success
@@ -15,6 +17,11 @@ use App\View\Cover;
  * @var App\Security\Csrf     $csrf
  */
 $previewColors = Cover::colors($values['title']);
+$isEdit = $book !== null;
+
+// A decimal rating from the import (e.g. 4.6) has no star of its own, so it gets an extra option
+$wholeRatings = array_map('strval', range(1, BookValidator::MAX_RATING));
+$keptRating = $values['rating'] !== '' && !in_array($values['rating'], $wholeRatings, true) ? $values['rating'] : null;
 $fieldLabels = ['title' => 'Název knihy', 'author' => 'Autor', 'year' => 'Rok vydání', 'rating' => 'Hodnocení', 'annotation' => 'Anotace'];
 
 // Accessibility attributes linking an invalid field to its error message
@@ -22,8 +29,8 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
     ? " aria-invalid=\"true\" aria-describedby=\"{$field}-error\""
     : '';
 ?>
-<p class="eyebrow">Katalog · nová položka</p>
-<h1 class="page-title">Přidat knihu</h1>
+<p class="eyebrow"><?= $isEdit ? 'Katalog · úprava' : 'Katalog · nová položka' ?></p>
+<h1 class="page-title"><?= $isEdit ? 'Upravit knihu' : 'Přidat knihu' ?></h1>
 <p class="muted">Pole označená hvězdičkou jsou povinná.</p>
 
 <?php if ($success !== null): ?>
@@ -36,7 +43,7 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
 <?php endif; ?>
 
 <div class="book-form-layout">
-<form class="card book-form" method="post" action="/admin/kniha/nova" data-book-form>
+<form class="card book-form" method="post" action="<?= $isEdit ? "/admin/kniha/{$book->id}/upravit" : '/admin/kniha/nova' ?>" data-book-form>
     <?php if ($errors !== []): ?>
         <div class="alert alert--error" role="alert">
             <?php if (isset($errors['form'])): ?>
@@ -87,6 +94,12 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
                     <span class="visually-hidden"><?= $stars ?> z 5</span>
                 </label>
             <?php endfor; ?>
+            <?php if ($keptRating !== null): ?>
+                <label class="rating-input__option rating-input__option--none">
+                    <input class="visually-hidden" type="radio" name="rating" value="<?= e($keptRating) ?>" checked<?= $errorAttributes('rating') ?>>
+                    <span>Ponechat <?= e(str_replace('.', ',', $keptRating)) ?></span>
+                </label>
+            <?php endif; ?>
             <label class="rating-input__option rating-input__option--none">
                 <input class="visually-hidden" type="radio" name="rating" value=""<?= $values['rating'] === '' ? ' checked' : '' ?><?= $errorAttributes('rating') ?>>
                 <span>Bez hodnocení</span>
@@ -104,7 +117,10 @@ $errorAttributes = static fn (string $field): string => isset($errors[$field])
     </div>
 
     <div class="form-actions">
-        <button class="button button--primary" type="submit">Uložit knihu</button>
+        <?php if ($isEdit): ?>
+            <a class="button button--outline" href="/admin/knihy">Zrušit</a>
+        <?php endif; ?>
+        <button class="button button--primary" type="submit"><?= $isEdit ? 'Uložit změny' : 'Uložit knihu' ?></button>
     </div>
 </form>
 

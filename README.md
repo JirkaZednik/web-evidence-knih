@@ -31,7 +31,8 @@ Port, přístup k databázi a přihlašovací údaje lze změnit v souboru `.env
 
 **Administrace**
 - přihlášení
-- formulář pro přidání knihy s validací v prohlížeči i na serveru
+- správa knih: seznam všech knih s úpravou a smazáním
+- formulář pro přidání a úpravu knihy s validací v prohlížeči i na serveru
 - import z připraveného `data/books.json` nebo nahraného souboru
 
 ## Formát books.json

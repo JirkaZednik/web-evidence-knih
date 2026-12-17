@@ -10,6 +10,7 @@
  */
 // Path => [label, SVG icon paths]
 $navItems = [
+    '/admin/knihy' => ['Správa knih', '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'],
     '/admin/kniha/nova' => ['Přidat knihu', '<path d="M12 5v14M5 12h14"/>'],
     '/admin/import' => ['Import books.json', '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>'],
     '/' => ['Veřejný katalog', '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>'],

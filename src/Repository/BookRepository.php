@@ -6,10 +6,14 @@ namespace App\Repository;
 
 use App\Model\Book;
 use PDO;
+use PDOException;
 use Throwable;
 
 final class BookRepository implements BookStore
 {
+    // MariaDB error for a duplicate entry in the unique key (title, author, year)
+    private const DUPLICATE_KEY_ERROR = 1062;
+
     public function __construct(private readonly PDO $pdo)
     {
     }
@@ -49,6 +53,35 @@ final class BookRepository implements BookStore
         $statement->execute([$book->title, $book->author, $book->year, $book->annotation, $book->rating]);
 
         return $statement->rowCount() === 1 ? (int) $this->pdo->lastInsertId() : null;
+    }
+
+    /**
+     * Saves new values of an existing book.
+     *
+     * @return bool False when another book already has the same title, author and year
+     */
+    public function update(int $id, Book $book): bool
+    {
+        $statement = $this->pdo->prepare(
+            'UPDATE books SET title = ?, author = ?, year = ?, annotation = ?, rating = ? WHERE id = ?'
+        );
+
+        try {
+            $statement->execute([$book->title, $book->author, $book->year, $book->annotation, $book->rating, $id]);
+        } catch (PDOException $exception) {
+            if (($exception->errorInfo[1] ?? null) === self::DUPLICATE_KEY_ERROR) {
+                return false;
+            }
+
+            throw $exception;
+        }
+
+        return true;
+    }
+
+    public function delete(int $id): void
+    {
+        $this->pdo->prepare('DELETE FROM books WHERE id = ?')->execute([$id]);
     }
 
     /**

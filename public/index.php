@@ -72,9 +72,13 @@ try {
     $router->get('/admin/prihlaseni', $authController->showLogin(...));
     $router->post('/admin/prihlaseni', $authController->login(...));
     $router->post('/admin/odhlaseni', $admin($authController->logout(...)));
-    $router->get('/admin', $admin(fn (): never => Response::redirect('/admin/kniha/nova')));
+    $router->get('/admin', $admin(fn (): never => Response::redirect('/admin/knihy')));
+    $router->get('/admin/knihy', $admin($bookController->index(...)));
     $router->get('/admin/kniha/nova', $admin($bookController->create(...)));
     $router->post('/admin/kniha/nova', $admin($bookController->store(...)));
+    $router->get('/admin/kniha/{id}/upravit', $admin($bookController->edit(...)));
+    $router->post('/admin/kniha/{id}/upravit', $admin($bookController->update(...)));
+    $router->post('/admin/kniha/{id}/smazat', $admin($bookController->delete(...)));
     $router->get('/admin/import', $admin($importController->show(...)));
     $router->post('/admin/import/pripraveny', $admin($importController->importBundled(...)));
     $router->post('/admin/import/soubor', $admin($importController->importUpload(...)));
