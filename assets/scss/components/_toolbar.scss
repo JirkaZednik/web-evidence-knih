@@ -29,11 +29,9 @@
   flex: 1 1 320px;
   min-width: 0;
 
-  // The selected option says enough on phones, the label stays for screen readers
-  &__label {
-    @include until($breakpoint-sm) {
-      @include visually-hidden;
-    }
+  // Own row on phones, so the sort and view switch share the row below
+  @include until($breakpoint-sm) {
+    flex-basis: 100%;
   }
 
   &__input {
