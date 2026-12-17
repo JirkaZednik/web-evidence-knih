@@ -29,9 +29,7 @@
     color: $color-star;
   }
 
-  // Doubled class to win over the generic left alignment of table cells
-  & &__actions {
-    text-align: right;
+  &__actions {
     white-space: nowrap;
 
     form {

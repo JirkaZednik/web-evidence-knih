@@ -3,6 +3,9 @@
 
 // Scrolls horizontally on narrow screens instead of squeezing the columns
 .table-wrap {
+  // Keeps absolutely positioned content (visually hidden labels) inside the scroll area,
+  // otherwise it widens the whole page on mobile
+  position: relative;
   overflow-x: auto;
   border: 1px solid $color-line;
   border-radius: $radius-card;
